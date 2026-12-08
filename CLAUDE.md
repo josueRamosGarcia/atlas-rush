@@ -34,5 +34,5 @@ cd android && ./gradlew assembleDebug testDebugUnitTest
 cd backend && py -3.12 -m venv .venv
 .venv/Scripts/python.exe -m pip install -r requirements.txt
 .venv/Scripts/python.exe -m pytest
-.venv/Scripts/python.exe -m uvicorn app.main:app --reload --port 8000   # /docs
+.venv/Scripts/python.exe -m uvicorn app.main:app --reload --port 8001   # /docs (el 8000 está ocupado en esta PC)
 ```
