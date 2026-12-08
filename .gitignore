@@ -1,0 +1,23 @@
+# Secretos (nunca subir)
+.env
+.env.*
+!.env.example
+local.properties
+*.keystore
+*.jks
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# IDE y sistema
+.vscode/
+.idea/workspace.xml
+*.iml
+.DS_Store
+Thumbs.db
+
+# Claude Code (configuración local)
+.claude/settings.local.json
