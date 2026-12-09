@@ -5,6 +5,8 @@ import com.atlasrush.app.core.network.ApiError
 import com.atlasrush.app.core.network.ApiResult
 import com.atlasrush.app.core.network.safeApiCall
 import com.atlasrush.app.countries.entity.CountryDto
+import com.atlasrush.app.game.entity.ScoreRequestDto
+import com.atlasrush.app.game.entity.ScoreResponseDto
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.Json
 import okhttp3.ResponseBody.Companion.toResponseBody
@@ -35,6 +37,34 @@ class ApiContractTest {
         )
         assertEquals("abc", response.accessToken)
         assertEquals(6450, response.player.totalPoints)
+    }
+
+    @Test
+    fun leeLaRespuestaDeUnPuntajeYElProgreso() {
+        val score = json.decodeFromString<ScoreResponseDto>(
+            """{"score":{"id":"1","mode":"MIXED","level":2},"stars":2,
+            "new_total_points":7000,"title":"Explorador"}"""
+        )
+        assertEquals(2, score.stars)
+        assertEquals(7000, score.newTotalPoints)
+
+        val progress = json.decodeFromString<Map<String, Map<String, Int>>>(
+            """{"FLAG_TO_COUNTRY":{"1":3,"2":1}}"""
+        )
+        assertEquals(1, progress.getValue("FLAG_TO_COUNTRY").getValue("2"))
+    }
+
+    @Test
+    fun escribeElPuntajeComoLoEsperaLaApi() {
+        val body = json.encodeToString(
+            ScoreRequestDto.serializer(),
+            ScoreRequestDto("MIXED", 1, 9, 10, 3200, 7, gameOver = false, durationSec = 74),
+        )
+        assertEquals(
+            """{"mode":"MIXED","level":1,"correct":9,"total":10,"points":3200,""" +
+                """"max_combo":7,"game_over":false,"duration_sec":74}""",
+            body,
+        )
     }
 
     @Test
