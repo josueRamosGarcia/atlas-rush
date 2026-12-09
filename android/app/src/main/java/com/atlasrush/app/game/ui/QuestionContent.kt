@@ -6,8 +6,8 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Card
@@ -18,6 +18,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
@@ -65,8 +66,8 @@ fun QuestionContent(
                     contentDescription = stringResource(R.string.game_flag_description),
                     modifier = Modifier
                         .fillMaxWidth()
-                        .heightIn(max = 180.dp)
-                        .aspectRatio(1.6f),
+                        .height(FLAG_QUESTION_HEIGHT)
+                        .clipToBounds(),
                 )
             }
             QuestionType.COUNTRY_TO_CAPITAL -> Prompt(stringResource(R.string.game_prompt_capital, answerName))
@@ -87,7 +88,8 @@ fun QuestionContent(
                                 modifier = Modifier
                                     .padding(8.dp)
                                     .fillMaxWidth()
-                                    .aspectRatio(1.5f),
+                                    .height(FLAG_OPTION_HEIGHT)
+                                    .clipToBounds(),
                             )
                         }
                     }
@@ -114,6 +116,10 @@ fun QuestionContent(
         }
     }
 }
+
+/** Alto fijo: así todas las banderas ocupan lo mismo, sin importar su proporción (se ajustan dentro). */
+private val FLAG_QUESTION_HEIGHT = 160.dp
+private val FLAG_OPTION_HEIGHT = 72.dp
 
 @Composable
 private fun Prompt(text: String) {
