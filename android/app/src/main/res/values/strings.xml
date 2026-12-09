@@ -4,4 +4,36 @@
     <string name="action_retry">Reintentar</string>
     <string name="offline_banner">Modo offline: usando los datos guardados.</string>
     <string name="coming_soon">Próximamente</string>
+
+    <!-- Login y registro -->
+    <string name="login_title">Inicia sesión</string>
+    <string name="login_submit">Entrar</string>
+    <string name="login_go_register">¿No tienes cuenta? Regístrate</string>
+    <string name="register_title">Crea tu cuenta</string>
+    <string name="register_submit">Crear cuenta</string>
+    <string name="register_go_login">Ya tengo cuenta</string>
+    <string name="auth_username">Usuario</string>
+    <string name="auth_password">Contraseña</string>
+    <string name="auth_toggle_password">Mostrar u ocultar la contraseña</string>
+    <string name="auth_loading_hint">Si el servidor está dormido puede tardar hasta un minuto.</string>
+
+    <!-- Errores -->
+    <string name="error_username_empty">Escribe tu usuario</string>
+    <string name="error_username_format">De 3 a 20 letras, números o _</string>
+    <string name="error_password_empty">Escribe tu contraseña</string>
+    <string name="error_password_short">Mínimo 6 caracteres</string>
+    <string name="error_password_long">La contraseña es demasiado larga</string>
+    <string name="error_bad_credentials">Usuario o contraseña incorrectos</string>
+    <string name="error_username_taken">Ese nombre de usuario ya existe</string>
+    <string name="error_invalid_data">Revisa los datos que escribiste</string>
+    <string name="error_no_connection">No hay conexión con el servidor. Revisa tu internet e inténtalo de nuevo.</string>
+    <string name="error_server_unavailable">El servidor no está disponible. Inténtalo en un momento.</string>
+    <string name="error_unexpected">Algo salió mal. Inténtalo de nuevo.</string>
+
+    <!-- Títulos por puntos -->
+    <string name="title_tourist">Turista</string>
+    <string name="title_explorer">Explorador</string>
+    <string name="title_cartographer">Cartógrafo</string>
+    <string name="title_ambassador">Embajador</string>
+    <string name="title_atlas_master">Maestro del Atlas</string>
 </resources>
