@@ -5,9 +5,10 @@ import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.atlasrush.app.core.connectivity.NetworkMonitor
-import com.atlasrush.app.core.database.MistakeDao
 import com.atlasrush.app.core.di.appContainer
 import com.atlasrush.app.countries.repository.CountryRepository
+import com.atlasrush.app.game.repository.GameRepository
+import com.atlasrush.app.game.repository.MistakeRepository
 import com.atlasrush.app.profile.entity.PlayerTitle
 import com.atlasrush.app.profile.repository.ProfileRepository
 import kotlinx.coroutines.flow.SharingStarted
@@ -26,14 +27,15 @@ data class HomeUiState(
 class HomeViewModel(
     private val profileRepository: ProfileRepository,
     private val countryRepository: CountryRepository,
-    mistakeDao: MistakeDao,
+    mistakeRepository: MistakeRepository,
+    private val gameRepository: GameRepository,
     private val networkMonitor: NetworkMonitor,
 ) : ViewModel() {
 
     val state = combine(
         profileRepository.session,
         countryRepository.cachedCount,
-        mistakeDao.observeCount(),
+        mistakeRepository.count,
         networkMonitor.isOnline,
     ) { session, countries, mistakes, online ->
         HomeUiState(
@@ -52,6 +54,8 @@ class HomeViewModel(
                 if (online) {
                     profileRepository.refresh()
                     if (countryRepository.count() == 0) countryRepository.sync()
+                    // Puntajes jugados sin internet.
+                    gameRepository.syncPending()
                 }
             }
         }
@@ -63,7 +67,8 @@ class HomeViewModel(
                 HomeViewModel(
                     appContainer.profileRepository,
                     appContainer.countryRepository,
-                    appContainer.database.mistakeDao(),
+                    appContainer.mistakeRepository,
+                    appContainer.gameRepository,
                     appContainer.networkMonitor,
                 )
             }

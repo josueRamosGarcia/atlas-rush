@@ -10,6 +10,8 @@ import com.atlasrush.app.core.network.AuthInterceptor
 import com.atlasrush.app.core.network.UserAgentInterceptor
 import com.atlasrush.app.core.session.SessionStore
 import com.atlasrush.app.countries.repository.CountryRepository
+import com.atlasrush.app.game.repository.GameRepository
+import com.atlasrush.app.game.repository.MistakeRepository
 import com.atlasrush.app.profile.repository.ProfileRepository
 import kotlinx.serialization.json.Json
 import okhttp3.MediaType.Companion.toMediaType
@@ -46,6 +48,15 @@ class AppContainer(context: Context) {
     val authRepository = AuthRepository(api, sessionStore)
     val countryRepository = CountryRepository(api, database.countryDao())
     val profileRepository = ProfileRepository(api, sessionStore)
+    val gameRepository = GameRepository(
+        api,
+        sessionStore,
+        database.countryDao(),
+        database.pendingScoreDao(),
+        database.gameHistoryDao(),
+        database.progressDao(),
+    )
+    val mistakeRepository = MistakeRepository(sessionStore, database.mistakeDao())
 
     private companion object {
         const val TIMEOUT_SECONDS = 60L

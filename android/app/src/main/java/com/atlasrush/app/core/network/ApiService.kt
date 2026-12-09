@@ -3,6 +3,8 @@ package com.atlasrush.app.core.network
 import com.atlasrush.app.auth.entity.AuthResponseDto
 import com.atlasrush.app.auth.entity.CredentialsDto
 import com.atlasrush.app.countries.entity.CountryDto
+import com.atlasrush.app.game.entity.ScoreRequestDto
+import com.atlasrush.app.game.entity.ScoreResponseDto
 import com.atlasrush.app.profile.entity.PlayerDto
 import retrofit2.http.Body
 import retrofit2.http.GET
@@ -24,4 +26,11 @@ interface ApiService {
 
     @GET("countries")
     suspend fun countries(): List<CountryDto>
+
+    @POST("scores")
+    suspend fun submitScore(@Body score: ScoreRequestDto): ScoreResponseDto
+
+    /** Mejores estrellas: `{"FLAG_TO_COUNTRY": {"1": 3, "2": 1}, ...}`. */
+    @GET("players/me/progress")
+    suspend fun progress(): Map<String, Map<String, Int>>
 }

@@ -26,11 +26,24 @@ Merge hecho y API desplegada en https://atlas-rush-api.onrender.com/
 **Pendiente del usuario:** probar en el celular (la app no se ha ejecutado en ningún
 dispositivo: no había emulador ni celular conectado) y hacer merge del PR.
 
-## Siguiente: Fase 3 (juego completo)
-Pendientes que deja la Fase 2 para la Fase 3:
-- Enviar los puntajes pendientes desde el Splash y al recuperar la red.
-- Las tablas `mistakes`, `progress`, `game_history` y `pending_scores` **no guardan de quién son**.
-  Hay que borrarlas (o separarlas) cuando entra una cuenta distinta en el mismo celular.
+Merge hecho (PR #2).
+
+## Fase 3 — Juego completo (dividida en dos PR)
+### 3a — Motor del juego (rama `feature/fase-3a-motor-juego`)
+- [x] 1. `game/entity`: `GameMode`, `QuestionType`, `Question`, `Level`, `GameState`, `GameResult` y DTOs de puntajes
+- [x] 2. `game/service`: `QuestionGenerator`, `GameEngine`, `ScoreCalculator`, `MistakeRules` + 38 pruebas nuevas
+- [x] 3. `game/repository`: puntajes con cola offline, progreso (Room + `/players/me/progress`), errores e historial
+- [x] 4. Pendientes de la Fase 2 resueltos: los puntajes pendientes se envían en el Splash y al volver la red;
+  las tablas del juego guardan su dueño (`owner`), así dos cuentas en el mismo celular no se mezclan
+- [x] 5. `assembleDebug` y 49 pruebas en verde; Pull Request
+
+### 3b — Pantallas (rama `feature/fase-3b-pantallas`, sale de la 3a)
+- [ ] 1. ModeSelect y LevelSelect (estrellas y candados)
+- [ ] 2. GameScreen (temporizador, comodines, colores, diálogo de salida)
+- [ ] 3. ResultScreen (envío del puntaje, nuevo récord, países fallados)
+- [ ] 4. ReviewScreen (repaso sin vidas ni tiempo)
+- [ ] 5. Atlas + ficha con Wikipedia y botón "Aprender más"
+- [ ] 6. Conectar tarjetas del Inicio; build + pruebas; Pull Request
 
 ## Decisiones tomadas (respetarlas en las fases siguientes)
 - **Combo:** el multiplicador usa los aciertos seguidos *antes* de la pregunta actual:
@@ -46,3 +59,17 @@ Pendientes que deja la Fase 2 para la Fase 3:
 - **App:** `allowBackup="false"` para que el token no se copie en respaldos.
 - **App:** después de login/registro se pasa por el Splash para descargar los países.
 - **Países:** 194 (el dataset marca también al Vaticano como `unMember`).
+- **Saltar (comodín):** cambia la pregunta por una de reserva (se generan 10 + 1). No quita vida,
+  no da puntos, **no corta la racha** y la pregunta saltada no cuenta en `total`.
+- **+5 s:** los puntos usan como máximo los segundos del nivel, así nunca se pasa de 750 por pregunta.
+- **Segundos restantes** para los puntos: se redondean hacia arriba (responder al instante en el
+  nivel 1 cuenta 15 s).
+- **Game Over:** `total` = preguntas respondidas (incluida la que quitó la última vida).
+- **Distractores:** siempre de la región del país correcto (también en el nivel Mundo); en
+  preguntas de capital no se repite una capital igual a la correcta.
+- **Repaso:** solo los fallos (incorrecta o tiempo agotado) entran a la lista; los aciertos en
+  campaña no la cambian. Sale tras 2 aciertos seguidos **en el repaso**.
+- **Cola offline:** se reintenta si no hubo red, error 5xx, 408, 429 o 401. Otros errores (400/422)
+  se descartan porque el servidor nunca los aceptaría.
+- **Room v2:** las tablas del juego llevan `owner`; al actualizar la app se borran los datos locales
+  (`fallbackToDestructiveMigration`) y los países se vuelven a descargar en el Splash.

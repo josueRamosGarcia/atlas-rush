@@ -18,7 +18,8 @@ import com.atlasrush.app.game.entity.ProgressEntity
         GameHistoryEntity::class,
         ProgressEntity::class,
     ],
-    version = 1,
+    // v2 (Fase 3): las tablas del juego guardan su "owner".
+    version = 2,
     exportSchema = false,
 )
 abstract class AtlasDatabase : RoomDatabase() {
