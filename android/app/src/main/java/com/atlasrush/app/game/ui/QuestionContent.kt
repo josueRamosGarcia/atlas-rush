@@ -6,8 +6,9 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Card
@@ -33,6 +34,9 @@ import com.atlasrush.app.countries.entity.displayName
 import com.atlasrush.app.game.entity.AnswerOutcome
 import com.atlasrush.app.game.entity.Question
 import com.atlasrush.app.game.entity.QuestionType
+
+private val FLAG_HEIGHT = 170.dp
+private val OPTION_FLAG_HEIGHT = 80.dp
 
 /**
  * Enunciado + 4 opciones. Se usa en la partida y en el repaso.
@@ -60,14 +64,19 @@ fun QuestionContent(
                     textAlign = TextAlign.Center,
                     modifier = Modifier.fillMaxWidth(),
                 )
-                FlagImage(
-                    question.answerCode,
-                    contentDescription = stringResource(R.string.game_flag_description),
+                // Caja de tamaño fijo: así las banderas altas o cuadradas (Nepal, Suiza) no cambian el diseño.
+                Box(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .heightIn(max = 180.dp)
-                        .aspectRatio(1.6f),
-                )
+                        .height(FLAG_HEIGHT),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    FlagImage(
+                        question.answerCode,
+                        contentDescription = stringResource(R.string.game_flag_description),
+                        modifier = Modifier.fillMaxSize(),
+                    )
+                }
             }
             QuestionType.COUNTRY_TO_CAPITAL -> Prompt(stringResource(R.string.game_prompt_capital, answerName))
             QuestionType.COUNTRY_TO_FLAG -> Prompt(stringResource(R.string.game_prompt_country_flag, answerName))
@@ -87,7 +96,7 @@ fun QuestionContent(
                                 modifier = Modifier
                                     .padding(8.dp)
                                     .fillMaxWidth()
-                                    .aspectRatio(1.5f),
+                                    .height(OPTION_FLAG_HEIGHT),
                             )
                         }
                     }
