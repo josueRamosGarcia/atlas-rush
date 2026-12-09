@@ -48,6 +48,9 @@ compartidas con el backend (la app calcula puntos y estrellas igual que `scores/
 **Resultado (3a):** motor puro en Kotlin (`GameEngine`, `QuestionGenerator`, `ScoreCalculator`,
 `MistakeRules`) con 38 pruebas nuevas (49 en total, todas en verde) y repositorios con Room.
 
+**Resultado (3b):** pantallas de modos, niveles, partida (temporizador, comodines, colores,
+vibración, diálogo de salida), resultados, repaso y Atlas con ficha de Wikipedia; 59 pruebas en verde.
+
 ## 4. Iteraciones y correcciones
 | Fase | Problema | Cómo se corrigió |
 |---|---|---|
@@ -58,6 +61,9 @@ compartidas con el backend (la app calcula puntos y estrellas igual que `scores/
 | 2 | Un reemplazo automático dejó mal un `import` en `MainActivity` | La compilación lo detectó y el agente lo corrigió antes del commit |
 | 2 | La API gratuita tardó 37 s en despertar | Tiempos de espera de 60 s y aviso "Despertando servidor…" |
 | 3a | Las tablas locales no sabían de qué usuario eran (pendiente de la Fase 2) | Columna `owner` en errores, progreso, historial y puntajes pendientes |
+| 3b | Un `\p` de una expresión regular perdió una barra al escribir el archivo desde la terminal | La compilación lo detectó y se corrigió |
+| 3b | En Wikipedia, "Georgia" (inglés) y "Congo" llevaban a páginas de desambiguación y "Micronesia" a la región | El agente consultó los 194 países en la API real y agregó títulos especiales para esos casos |
+| 3b | El celular conectado estaba bloqueado: no se pudo ver la app | Se instaló y se revisó el registro (sin errores); la prueba visual queda para el humano |
 | 3a | El plan no decía si "Saltar" corta la racha ni cómo se combina +5 s con el máximo de 750 | El agente decidió (no la corta; los segundos se limitan al tiempo del nivel), lo probó y lo anotó en `PROGRESO.md` |
 
 ## 5. Reflexión
