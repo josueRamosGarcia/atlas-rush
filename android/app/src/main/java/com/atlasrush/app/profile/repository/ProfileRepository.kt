@@ -34,6 +34,10 @@ class ProfileRepository(
         sessionStore.saveProfileCache(json.encodeToString(PlayerDto.serializer(), me))
     }
 
+    /** Códigos de logros desbloqueados; null si no hay internet. */
+    suspend fun achievements(): Set<String>? =
+        (safeApiCall { api.achievements() } as? ApiResult.Success)?.data?.map { it.code }?.toSet()
+
     /** Historial: de la API si hay red; si no, el que se guardó en este celular (Room). */
     suspend fun history(): List<HistoryItem> {
         val remote = safeApiCall { api.myScores() }

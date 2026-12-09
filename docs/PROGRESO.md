@@ -70,6 +70,17 @@ El Reto diario sigue como "Próximamente" (Fase 4).
 **Pendiente del usuario:** probar el cambio de idioma en el celular, ver los checks en el PR y,
 tras el merge, descargar el APK desde Releases. Quedan las Fases 6 (opcional) y 7.
 
+## Fase 6 — Eventos con RabbitMQ (rama `feature/fase-6-eventos`)
+- [x] 1. `events/publisher.py`: publica `score.submitted` y `daily.submitted` en la cola durable `atlas.events`
+- [x] 2. `events/consumer.py`: hilo con reconexión y *ack* manual; `events/service.py`: 6 logros idempotentes y actividad
+- [x] 3. Sin `CLOUDAMQP_URL` (o si el broker falla) los eventos se procesan en línea; el log indica el modo
+- [x] 4. Endpoints `/players/me/achievements` y `/events/activity` (tag "Eventos")
+- [x] 5. App: logros en el Perfil y pestaña "Actividad" en el Ranking (es/en)
+- [x] 6. Prueba real con CloudAMQP (publicó, consumió y otorgó logros; datos de prueba borrados);
+  43 pruebas del backend y las de la app en verde; Pull Request
+
+**Pendiente del usuario:** hacer merge del PR y probar (ver "Qué probar" en el PR). Queda la Fase 7.
+
 ## Decisiones tomadas (respetarlas en las fases siguientes)
 - **Combo:** el multiplicador usa los aciertos seguidos *antes* de la pregunta actual:
   aciertos 1–3 → ×1, 4–6 → ×2, 7 en adelante → ×3. El `GameEngine` de la app debe hacer igual.
@@ -117,3 +128,10 @@ tras el merge, descargar el APK desde Releases. Quedan las Fases 6 (opcional) y 
   El idioma por defecto es el del celular si es español o inglés; otro idioma cae en español.
 - **Íconos:** se borraron los `.webp` del robot; con minSdk 26 basta el ícono adaptable vectorial.
 - **CI/CD:** el APK publicado es de *debug* (sin keystore, para no manejar secretos).
+- **Eventos:** los mensajes de actividad se guardan en español e inglés (`message` / `message_en`) y la app
+  muestra el del idioma actual; los logros se traducen en la app por su código.
+- **Eventos:** se registra actividad por cada logro nuevo, por cada 3★ y por cada reto diario terminado
+  (no por cada partida, para no llenar la lista). "Nivel 6 superado" = ≥1★ en el nivel 6.
+- **Eventos:** si la publicación a RabbitMQ falla, el evento se procesa en línea; si falla el
+  procesamiento, solo se registra en el log (la partida ya estaba guardada).
+- **Tests:** `conftest.py` fuerza `CLOUDAMQP_URL=""` para que las pruebas nunca usen el broker real.

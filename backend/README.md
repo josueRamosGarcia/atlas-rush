@@ -46,7 +46,7 @@ Primero haz merge del Pull Request en `main`.
 | Health Check Path | `/health` |
 | Plan | Free |
 
-4. Variables de entorno: `MONGODB_URI`, `MONGODB_DB`, `JWT_SECRET`, `JWT_EXPIRE_DAYS` (copia los
+4. Variables de entorno: `MONGODB_URI`, `MONGODB_DB`, `JWT_SECRET`, `JWT_EXPIRE_DAYS`, `CLOUDAMQP_URL` (opcional: activa la cola RabbitMQ de eventos; sin ella los logros se procesan en línea) (copia los
    valores de tu `.env`) y `PYTHON_VERSION=3.12.8`.
 5. Al terminar, abre `https://<tu-servicio>.onrender.com/docs`.
 

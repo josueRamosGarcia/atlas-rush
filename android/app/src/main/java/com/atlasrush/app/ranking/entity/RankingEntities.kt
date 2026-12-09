@@ -15,4 +15,4 @@ data class RankingDto(
     val me: MyPositionDto? = null,
 )
 
-enum class RankingTab { GLOBAL, LEVEL, DAILY }
+enum class RankingTab { GLOBAL, LEVEL, DAILY, ACTIVITY }

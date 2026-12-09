@@ -208,4 +208,20 @@
     <string name="profile_language_title">Idioma</string>
     <string name="language_spanish">Español</string>
     <string name="language_english">English</string>
+    <string name="ranking_tab_activity">Actividad</string>
+    <string name="activity_empty">Todavía no hay actividad. ¡Juega una partida!</string>
+    <string name="profile_achievements_title">Logros</string>
+    <string name="profile_achievements_offline">Conéctate a internet para ver tus logros.</string>
+    <string name="ach_first_game">Primera partida</string>
+    <string name="ach_first_game_desc">Termina tu primera partida de campaña.</string>
+    <string name="ach_perfect_level">Nivel perfecto</string>
+    <string name="ach_perfect_level_desc">Consigue 3 estrellas en un nivel.</string>
+    <string name="ach_combo_10">Combo x10</string>
+    <string name="ach_combo_10_desc">Acierta 10 preguntas seguidas.</string>
+    <string name="ach_daily_done">Reto diario completado</string>
+    <string name="ach_daily_done_desc">Termina un reto diario.</string>
+    <string name="ach_points_1000">1 000 puntos</string>
+    <string name="ach_points_1000_desc">Llega a 1 000 puntos en total.</string>
+    <string name="ach_world_explorer">Explorador del mundo</string>
+    <string name="ach_world_explorer_desc">Supera el nivel 6 (Mundo).</string>
 </resources>

@@ -29,6 +29,8 @@ data class ProfileUiState(
     val progress: Map<GameMode, Map<Int, Int>> = emptyMap(),
     val history: List<HistoryItem> = emptyList(),
     val historyLoading: Boolean = true,
+    /** Códigos de logros desbloqueados; null si no se pudieron cargar. */
+    val achievements: Set<String>? = null,
 )
 
 class ProfileViewModel(
@@ -38,13 +40,15 @@ class ProfileViewModel(
 ) : ViewModel() {
 
     private val history = MutableStateFlow<List<HistoryItem>?>(null)
+    private val achievements = MutableStateFlow<Set<String>?>(null)
 
     val state = combine(
         profileRepository.session,
         profileRepository.cachedStats,
         gameRepository.progress,
         history,
-    ) { session, stats, progress, history ->
+        achievements,
+    ) { session, stats, progress, history, achievements ->
         val points = session?.totalPoints ?: 0
         ProfileUiState(
             username = session?.username.orEmpty(),
@@ -54,6 +58,7 @@ class ProfileViewModel(
             progress = progress,
             history = history.orEmpty(),
             historyLoading = history == null,
+            achievements = achievements,
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), ProfileUiState())
 
@@ -68,6 +73,7 @@ class ProfileViewModel(
             profileRepository.refresh()
             gameRepository.syncProgress()
             history.update { profileRepository.history() }
+            profileRepository.achievements()?.let { codes -> achievements.update { codes } }
         }
     }
 

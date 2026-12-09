@@ -8,8 +8,10 @@ import com.atlasrush.app.daily.entity.DailySubmitRequestDto
 import com.atlasrush.app.daily.entity.DailySubmitResponseDto
 import com.atlasrush.app.game.entity.ScoreRequestDto
 import com.atlasrush.app.game.entity.ScoreResponseDto
+import com.atlasrush.app.profile.entity.AchievementDto
 import com.atlasrush.app.profile.entity.PlayerDto
 import com.atlasrush.app.profile.entity.ScoreHistoryDto
+import com.atlasrush.app.ranking.entity.ActivityDto
 import com.atlasrush.app.ranking.entity.RankingDto
 import retrofit2.http.Body
 import retrofit2.http.GET
@@ -58,4 +60,12 @@ interface ApiService {
 
     @GET("ranking/daily")
     suspend fun dailyRanking(): RankingDto
+
+    /** Logros desbloqueados del jugador. */
+    @GET("players/me/achievements")
+    suspend fun achievements(): List<AchievementDto>
+
+    /** Últimas 20 cosas que pasaron en el juego. */
+    @GET("events/activity")
+    suspend fun activity(): List<ActivityDto>
 }

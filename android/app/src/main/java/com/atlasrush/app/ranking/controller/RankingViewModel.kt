@@ -10,6 +10,7 @@ import com.atlasrush.app.core.session.SessionStore
 import com.atlasrush.app.game.entity.GameMode
 import com.atlasrush.app.game.repository.GameRepository
 import com.atlasrush.app.profile.repository.ProfileRepository
+import com.atlasrush.app.ranking.entity.ActivityDto
 import com.atlasrush.app.ranking.entity.RankingDto
 import com.atlasrush.app.ranking.entity.RankingTab
 import com.atlasrush.app.ranking.repository.RankingRepository
@@ -28,6 +29,7 @@ data class RankingUiState(
     val refreshing: Boolean = false,
     val error: Boolean = false,
     val ranking: RankingDto? = null,
+    val activity: List<ActivityDto>? = null,
     val username: String = "",
 )
 
@@ -79,21 +81,33 @@ class RankingViewModel(
     private fun load(showSpinner: Boolean) {
         loadJob?.cancel()
         _state.update {
-            it.copy(loading = showSpinner, refreshing = !showSpinner, error = false, ranking = if (showSpinner) null else it.ranking)
+            it.copy(loading = showSpinner, refreshing = !showSpinner, error = false, ranking = if (showSpinner) null else it.ranking, activity = if (showSpinner) null else it.activity)
         }
         val current = _state.value
         loadJob = viewModelScope.launch {
-            val result = when (current.tab) {
-                RankingTab.GLOBAL -> rankingRepository.global()
-                RankingTab.LEVEL -> rankingRepository.level(current.mode, current.level)
-                RankingTab.DAILY -> rankingRepository.daily()
-            }
-            _state.update {
+            val failed = if (current.tab == RankingTab.ACTIVITY) {
+                when (val result = rankingRepository.activity()) {
+                    is ApiResult.Success -> {
+                        _state.update { it.copy(activity = result.data) }
+                        false
+                    }
+                    is ApiResult.Failure -> true
+                }
+            } else {
+                val result = when (current.tab) {
+                    RankingTab.GLOBAL -> rankingRepository.global()
+                    RankingTab.LEVEL -> rankingRepository.level(current.mode, current.level)
+                    else -> rankingRepository.daily()
+                }
                 when (result) {
-                    is ApiResult.Success -> it.copy(loading = false, refreshing = false, ranking = result.data)
-                    is ApiResult.Failure -> it.copy(loading = false, refreshing = false, error = true)
+                    is ApiResult.Success -> {
+                        _state.update { it.copy(ranking = result.data) }
+                        false
+                    }
+                    is ApiResult.Failure -> true
                 }
             }
+            _state.update { it.copy(loading = false, refreshing = false, error = failed) }
         }
     }
 

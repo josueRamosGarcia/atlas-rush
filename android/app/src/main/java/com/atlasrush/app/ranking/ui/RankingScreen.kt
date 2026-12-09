@@ -34,6 +34,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.atlasrush.app.R
 import com.atlasrush.app.core.ui.components.ErrorView
 import com.atlasrush.app.core.ui.components.LoadingView
+import com.atlasrush.app.core.ui.components.currentLanguage
 import com.atlasrush.app.core.ui.components.regionLabel
 import com.atlasrush.app.core.ui.theme.Amber
 import com.atlasrush.app.game.entity.GameMode
@@ -41,6 +42,7 @@ import com.atlasrush.app.game.entity.Level
 import com.atlasrush.app.game.ui.label
 import com.atlasrush.app.ranking.controller.RankingUiState
 import com.atlasrush.app.ranking.controller.RankingViewModel
+import com.atlasrush.app.ranking.entity.ActivityDto
 import com.atlasrush.app.ranking.entity.MyPositionDto
 import com.atlasrush.app.ranking.entity.RankingEntryDto
 import com.atlasrush.app.ranking.entity.RankingTab
@@ -76,6 +78,7 @@ fun RankingScreen(
             when {
                 state.loading -> LoadingView()
                 state.error -> ErrorView(stringResource(R.string.ranking_error), viewModel::refresh)
+                state.tab == RankingTab.ACTIVITY -> ActivityList(state.activity.orEmpty())
                 ranking == null -> Box(Modifier.fillMaxSize())
                 else -> RankingList(ranking.entries, ranking.me, state.username)
             }
@@ -87,6 +90,40 @@ private fun RankingTab.label(): Int = when (this) {
     RankingTab.GLOBAL -> R.string.ranking_tab_global
     RankingTab.LEVEL -> R.string.ranking_tab_level
     RankingTab.DAILY -> R.string.ranking_tab_daily
+    RankingTab.ACTIVITY -> R.string.ranking_tab_activity
+}
+
+@Composable
+private fun ActivityList(items: List<ActivityDto>) {
+    val english = currentLanguage() == "en"
+    LazyColumn(
+        modifier = Modifier.fillMaxSize(),
+        contentPadding = androidx.compose.foundation.layout.PaddingValues(12.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        if (items.isEmpty()) {
+            item {
+                Text(
+                    stringResource(R.string.activity_empty),
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(32.dp),
+                )
+            }
+        }
+        items(items) { item ->
+            Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)) {
+                Text(
+                    "🎉 " + if (english) item.messageEn else item.message,
+                    style = MaterialTheme.typography.bodyLarge,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(16.dp),
+                )
+            }
+        }
+    }
 }
 
 @Composable

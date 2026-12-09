@@ -79,6 +79,20 @@ es/en y automatización de la entrega (APK en Releases).
 **Resultado:** `values-en`, selector en el Perfil, `ci.yml` y `release.yml`, ícono de globo con rayo;
 69 pruebas de la app y 34 del backend en verde.
 
+### Fase 6 — Cola de mensajes con RabbitMQ (opcional)
+**Prompt exacto:**
+> Lee docs/PLAN_AGENTE.md (y docs/PROGRESO.md) y ejecuta la FASE 6. CLOUDAMQP_URL ya está en backend/.env y en Render. Registra este prompt en docs/VIBECODING.md y al terminar dime qué probar.
+
+**Objetivo:** eventos reales con RabbitMQ (CloudAMQP): publicador, consumidor en segundo plano, logros,
+actividad global y su pantalla en la app.
+
+**Técnicas aplicadas:** definición de terminado del plan como lista de verificación, degradación
+elegante (sin broker o con broker caído se procesa en línea), idempotencia con índice único,
+pruebas con el broker simulado (`unittest.mock`) y una prueba de extremo a extremo contra la cola real.
+
+**Resultado:** módulo `events` (publisher, consumer, service, controller), 9 pruebas nuevas
+(43 en el backend), logros en el Perfil y pestaña "Actividad" en el Ranking en es/en.
+
 ## 4. Iteraciones y correcciones
 | Fase | Problema | Cómo se corrigió |
 |---|---|---|
@@ -95,6 +109,9 @@ es/en y automatización de la entrega (APK en Releases).
 | 3a | El plan no decía si "Saltar" corta la racha ni cómo se combina +5 s con el máximo de 750 | El agente decidió (no la corta; los segundos se limitan al tiempo del nivel), lo probó y lo anotó en `PROGRESO.md` |
 | 4 | El plan pide "historial con API y respaldo en Room" pero el perfil completo solo existe en la API | Se guarda la última copia del perfil en DataStore y el historial local sale de Room |
 | 5 | El ícono seguía siendo el robot de Android | Se dibujó un globo con rayo como vector adaptable y se borraron los `.webp` |
+| 6 | `backend/.env` ya trae `CLOUDAMQP_URL`: las pruebas habrían usado la cola real | `conftest.py` fuerza `CLOUDAMQP_URL=""` en los tests |
+| 6 | Un script de edición falló a medias (un argumento mal escrito) y dejó un archivo vacío | La compilación lo habría detectado; el agente revisó el estado, reescribió el archivo y repitió el resto |
+| 6 | Probar con la cola real escribe en la base de producción | Se usó un usuario `zz_fase6_test` y se borraron sus datos al terminar |
 | 5 | Los workflows no se pueden probar en la PC (corren en GitHub) | Se ejecutaron en local los mismos comandos (`gradlew`, `pytest` con las variables del CI) y se revisan en el PR |
 
 ## 5. Reflexión
