@@ -10,7 +10,10 @@ import com.atlasrush.app.core.network.AuthInterceptor
 import com.atlasrush.app.core.network.UserAgentInterceptor
 import com.atlasrush.app.core.session.SessionStore
 import com.atlasrush.app.countries.repository.CountryRepository
+import com.atlasrush.app.countries.repository.WikipediaApi
+import com.atlasrush.app.countries.service.CountryInfoService
 import com.atlasrush.app.game.repository.GameRepository
+import com.atlasrush.app.game.repository.LastGameStore
 import com.atlasrush.app.game.repository.MistakeRepository
 import com.atlasrush.app.profile.repository.ProfileRepository
 import kotlinx.serialization.json.Json
@@ -38,12 +41,30 @@ class AppContainer(context: Context) {
         .addInterceptor(AuthInterceptor(sessionStore))
         .build()
 
+    /**
+     * Cliente sin token para servicios de terceros (Wikipedia e imágenes con Coil).
+     * Lleva el User-Agent que exige Wikimedia.
+     */
+    val publicHttpClient: OkHttpClient = OkHttpClient.Builder()
+        .connectTimeout(PUBLIC_TIMEOUT_SECONDS, TimeUnit.SECONDS)
+        .readTimeout(PUBLIC_TIMEOUT_SECONDS, TimeUnit.SECONDS)
+        .addInterceptor(UserAgentInterceptor())
+        .build()
+
     val api: ApiService = Retrofit.Builder()
         .baseUrl(BuildConfig.API_BASE_URL)
         .client(httpClient)
         .addConverterFactory(json.asConverterFactory("application/json".toMediaType()))
         .build()
         .create(ApiService::class.java)
+
+    // La URL real (es/en) se pasa en cada llamada con @Url; esta base solo es obligatoria.
+    private val wikipediaApi: WikipediaApi = Retrofit.Builder()
+        .baseUrl("https://es.wikipedia.org/")
+        .client(publicHttpClient)
+        .addConverterFactory(json.asConverterFactory("application/json".toMediaType()))
+        .build()
+        .create(WikipediaApi::class.java)
 
     val authRepository = AuthRepository(api, sessionStore)
     val countryRepository = CountryRepository(api, database.countryDao())
@@ -57,8 +78,11 @@ class AppContainer(context: Context) {
         database.progressDao(),
     )
     val mistakeRepository = MistakeRepository(sessionStore, database.mistakeDao())
+    val lastGameStore = LastGameStore()
+    val countryInfoService = CountryInfoService(wikipediaApi)
 
     private companion object {
         const val TIMEOUT_SECONDS = 60L
+        const val PUBLIC_TIMEOUT_SECONDS = 20L
     }
 }

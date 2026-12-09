@@ -20,8 +20,14 @@ import com.atlasrush.app.AtlasRushApp
 import com.atlasrush.app.auth.ui.LoginScreen
 import com.atlasrush.app.auth.ui.RegisterScreen
 import com.atlasrush.app.countries.ui.AtlasScreen
+import com.atlasrush.app.countries.ui.CountryDetailScreen
 import com.atlasrush.app.daily.ui.DailyScreen
-import com.atlasrush.app.game.ui.CampaignScreen
+import com.atlasrush.app.game.entity.GameResult
+import com.atlasrush.app.game.entity.Level
+import com.atlasrush.app.game.ui.GameScreen
+import com.atlasrush.app.game.ui.LevelSelectScreen
+import com.atlasrush.app.game.ui.ModeSelectScreen
+import com.atlasrush.app.game.ui.ResultScreen
 import com.atlasrush.app.game.ui.ReviewScreen
 import com.atlasrush.app.home.ui.HomeScreen
 import com.atlasrush.app.home.ui.SplashScreen
@@ -88,12 +94,61 @@ fun AppNavHost() {
                 )
             }
             composable(Routes.RANKING) { RankingScreen() }
-            composable(Routes.ATLAS) { AtlasScreen() }
+            composable(Routes.ATLAS) {
+                AtlasScreen(onOpenCountry = { navController.navigate(Routes.country(it)) })
+            }
+            composable(Routes.COUNTRY) {
+                CountryDetailScreen(onBack = { navController.popBackStack() })
+            }
             composable(Routes.PROFILE) { ProfileScreen() }
-            composable(Routes.CAMPAIGN) { CampaignScreen() }
             composable(Routes.DAILY) { DailyScreen() }
-            composable(Routes.REVIEW) { ReviewScreen() }
+
+            // Campaña: modo → nivel → partida → resultados.
+            composable(Routes.CAMPAIGN) {
+                ModeSelectScreen(
+                    onSelect = { navController.navigate(Routes.levels(it)) },
+                    onBack = { navController.popBackStack() },
+                )
+            }
+            composable(Routes.LEVELS) {
+                LevelSelectScreen(
+                    onPlay = { level ->
+                        val mode = it.arguments?.getString("mode") ?: return@LevelSelectScreen
+                        navController.navigate("game/$mode/${level.number}")
+                    },
+                    onBack = { navController.popBackStack() },
+                )
+            }
+            composable(Routes.GAME) {
+                GameScreen(
+                    // La partida sale del historial: "atrás" en resultados vuelve a los niveles.
+                    onFinished = {
+                        navController.navigate(Routes.RESULT) {
+                            popUpTo(Routes.GAME) { inclusive = true }
+                        }
+                    },
+                    onExit = { navController.popBackStack() },
+                )
+            }
+            composable(Routes.RESULT) {
+                ResultScreen(
+                    onRetry = { navController.playAgain(it, it.level) },
+                    onNextLevel = { navController.playAgain(it, Level.fromNumber(it.level.number + 1)) },
+                    onHome = { navController.popBackStack(Routes.HOME, inclusive = false) },
+                    onLearnMore = { navController.navigate(Routes.country(it)) },
+                )
+            }
+            composable(Routes.REVIEW) {
+                ReviewScreen(onBack = { navController.popBackStack() })
+            }
         }
+    }
+}
+
+/** Desde resultados abre otra partida y quita los resultados del historial. */
+private fun NavController.playAgain(result: GameResult, level: Level) {
+    navigate(Routes.game(result.mode, level)) {
+        popUpTo(Routes.RESULT) { inclusive = true }
     }
 }
 

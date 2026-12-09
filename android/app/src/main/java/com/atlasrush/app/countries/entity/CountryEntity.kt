@@ -17,3 +17,6 @@ data class CountryEntity(
     val area: Double,
     val flagEmoji: String,
 )
+
+/** Nombre del país en el idioma de la app ("es" o "en"). */
+fun CountryEntity.displayName(language: String): String = if (language == "en") nameEn else nameEs
