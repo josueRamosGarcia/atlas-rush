@@ -62,10 +62,6 @@ class ProfileViewModel(
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), ProfileUiState())
 
-    init {
-        refresh()
-    }
-
     /** Envía puntajes pendientes y vuelve a pedir perfil, progreso e historial. */
     fun refresh() {
         viewModelScope.launch {
