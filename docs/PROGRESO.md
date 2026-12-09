@@ -11,10 +11,26 @@
 - [x] 8. `backend/README.md` (local + Render)
 - [x] 9. Pull Request
 
-**Pendiente del usuario:** probar Swagger, hacer merge del PR y crear el servicio en Render.
+Merge hecho y API desplegada en https://atlas-rush-api.onrender.com/
 
-## Siguiente: Fase 2 (app base)
-Requiere la URL de Render.
+## Fase 2 — App base (rama `feature/fase-2-app-base`)
+- [x] 1. Dependencias, KSP, `buildConfig`, URL de la API y permisos
+- [x] 2. Estructura de paquetes (las carpetas de fases futuras tienen un archivo mínimo)
+- [x] 3. `core`: contenedor, red, Room, sesión, conectividad, tema, componentes y navegación
+- [x] 4. Login y registro
+- [x] 5. Sincronización de países a Room
+- [x] 6. Splash, Inicio y Perfil mínimo con "Cerrar sesión"
+- [x] 7. Todos los textos en `strings.xml`
+- [x] 8. `assembleDebug` y 11 pruebas unitarias en verde; Pull Request
+
+**Pendiente del usuario:** probar en el celular (la app no se ha ejecutado en ningún
+dispositivo: no había emulador ni celular conectado) y hacer merge del PR.
+
+## Siguiente: Fase 3 (juego completo)
+Pendientes que deja la Fase 2 para la Fase 3:
+- Enviar los puntajes pendientes desde el Splash y al recuperar la red.
+- Las tablas `mistakes`, `progress`, `game_history` y `pending_scores` **no guardan de quién son**.
+  Hay que borrarlas (o separarlas) cuando entra una cuenta distinta en el mismo celular.
 
 ## Decisiones tomadas (respetarlas en las fases siguientes)
 - **Combo:** el multiplicador usa los aciertos seguidos *antes* de la pregunta actual:
@@ -26,4 +42,7 @@ Requiere la URL de Render.
 - **`accuracy`** va de 0 a 100. **`title`** llega en español: para la Fase 5 la app debe
   calcularlo desde `total_points` y traducirlo.
 - **Puerto local:** 8001 (el 8000 está ocupado en la PC del usuario).
+- **App:** `MainActivity` ya es `AppCompatActivity` con tema AppCompat (lista para el idioma).
+- **App:** `allowBackup="false"` para que el token no se copie en respaldos.
+- **App:** después de login/registro se pasa por el Splash para descargar los países.
 - **Países:** 194 (el dataset marca también al Vaticano como `unMember`).
