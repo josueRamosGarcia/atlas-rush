@@ -4,6 +4,7 @@ from datetime import datetime, timezone
 
 from pymongo.database import Database
 
+from app.events.publisher import publish
 from app.players.repository import PlayerRepository
 from app.players.service import title_for
 from app.scores.entity import Score, ScoreRequest, ScoreResponse
@@ -41,6 +42,7 @@ class ScoreService:
     def __init__(self, db: Database):
         self.scores = ScoreRepository(db)
         self.players = PlayerRepository(db)
+        self.db = db
 
     def submit(self, player: dict, request: ScoreRequest) -> ScoreResponse:
         stars = stars_for(request.correct, request.total, request.game_over)
@@ -55,6 +57,20 @@ class ScoreService:
         )
         updated = self.players.add_game(
             player["_id"], request.points, request.correct, request.total, request.max_combo
+        )
+        publish(
+            self.db,
+            {
+                "type": "score.submitted",
+                "player_id": str(player["_id"]),
+                "username": player["username"],
+                "mode": request.mode.value,
+                "level": request.level,
+                "stars": stars,
+                "max_combo": request.max_combo,
+                "points": request.points,
+                "total_points": updated["total_points"],
+            },
         )
         return ScoreResponse(
             score=to_score(document),

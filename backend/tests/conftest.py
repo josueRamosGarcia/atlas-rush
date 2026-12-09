@@ -5,6 +5,7 @@ os.environ["MONGODB_URI"] = "mongodb://localhost"
 os.environ["MONGODB_DB"] = "atlasrush_test"
 os.environ["JWT_SECRET"] = "secreto-solo-para-pruebas-con-32-bytes-o-mas"
 os.environ["JWT_EXPIRE_DAYS"] = "30"
+os.environ["CLOUDAMQP_URL"] = ""  # los tests nunca usan el broker real
 
 import mongomock
 import pytest

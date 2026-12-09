@@ -15,6 +15,9 @@ from app.core.errors import register_error_handlers
 from app.countries.controller import router as countries_router
 from app.countries.service import CountryService
 from app.daily.controller import router as daily_router
+from app.events.consumer import EventConsumer
+from app.events.controller import router as events_router
+from app.events.publisher import broker_enabled
 from app.players.controller import router as players_router
 from app.ranking.controller import router as ranking_router
 from app.scores.controller import router as scores_router
@@ -43,6 +46,7 @@ TAGS = [
     {"name": "Puntajes", "description": "Partidas de campaña e historial."},
     {"name": "Ranking", "description": "Clasificaciones global, por nivel y diaria."},
     {"name": "Reto diario", "description": "Mismas 10 preguntas para todos, calificadas en el servidor."},
+    {"name": "Eventos", "description": "Logros y actividad global, generados con eventos de RabbitMQ."},
 ]
 
 
@@ -52,7 +56,16 @@ async def lifespan(app: FastAPI):
     db = app.dependency_overrides.get(get_db, get_db)()
     ensure_indexes(db)
     CountryService(db).seed_if_empty()
+    consumer = None
+    if broker_enabled():
+        logging.getLogger(__name__).info("Eventos: modo RabbitMQ (CloudAMQP) con consumidor en segundo plano")
+        consumer = EventConsumer(db)
+        consumer.start()
+    else:
+        logging.getLogger(__name__).info("Eventos: modo en línea (sin CLOUDAMQP_URL)")
     yield
+    if consumer:
+        consumer.stop()
 
 
 app = FastAPI(
@@ -63,7 +76,7 @@ app = FastAPI(
     lifespan=lifespan,
 )
 register_error_handlers(app)
-for router in (auth_router, players_router, countries_router, scores_router, ranking_router, daily_router):
+for router in (auth_router, players_router, countries_router, scores_router, ranking_router, daily_router, events_router):
     app.include_router(router)
 
 
