@@ -166,4 +166,41 @@
         <item quantity="other">%1$d puntos</item>
     </plurals>
     <string name="profile_logout">Cerrar sesión</string>
+
+    <!-- Fase 4: reto diario -->
+    <string name="home_daily_available">¡Disponible! 10 preguntas iguales para todos</string>
+    <string name="home_daily_played">Ya jugaste hoy. Vuelve mañana</string>
+    <string name="home_daily_offline">Necesita internet para jugar</string>
+    <string name="daily_loading">Cargando el reto de hoy…</string>
+    <string name="daily_submitting">Calificando tus respuestas…</string>
+    <string name="daily_error">No se pudo cargar el reto. Revisa tu conexión: necesita internet.</string>
+    <string name="daily_submit_error">No se pudieron enviar tus respuestas. Revisa tu conexión y reintenta.</string>
+    <string name="daily_already_played">Ya jugaste el reto de hoy. ¡Vuelve mañana para uno nuevo!</string>
+    <string name="daily_expired">Cambió el día mientras jugabas, así que este reto ya no cuenta. Vuelve a entrar para jugar el de hoy.</string>
+    <string name="daily_done_title">¡Reto completado!</string>
+    <string name="daily_position">Posición de hoy: #%1$d</string>
+    <string name="daily_see_ranking">Ver el ranking</string>
+    <string name="daily_exit_title">¿Salir del reto?</string>
+    <string name="daily_exit_message">Perderás el avance. Como no se envió nada, podrás intentarlo de nuevo hoy.</string>
+
+    <!-- Fase 4: ranking -->
+    <string name="ranking_tab_global">Global</string>
+    <string name="ranking_tab_level">Por nivel</string>
+    <string name="ranking_tab_daily">Diario</string>
+    <string name="ranking_error">No se pudo cargar el ranking. Revisa tu conexión.</string>
+    <string name="ranking_empty">Todavía no hay nadie aquí. ¡Sé el primero!</string>
+    <string name="ranking_my_position">Tu posición</string>
+    <string name="ranking_position_number">#%1$d</string>
+
+    <!-- Fase 4: perfil -->
+    <string name="profile_max_title">¡Tienes el título más alto!</string>
+    <string name="profile_next_title">Te faltan %1$d puntos para ser %2$s</string>
+    <string name="profile_stat_games">Partidas</string>
+    <string name="profile_stat_accuracy">Precisión</string>
+    <string name="profile_stat_combo">Mejor combo</string>
+    <string name="profile_progress_title">Progreso por modo</string>
+    <string name="profile_progress_stars">%1$d/%2$d ★</string>
+    <string name="profile_history_title">Últimas partidas</string>
+    <string name="profile_history_loading">Cargando…</string>
+    <string name="profile_history_empty">Aún no has jugado ninguna partida.</string>
 </resources>

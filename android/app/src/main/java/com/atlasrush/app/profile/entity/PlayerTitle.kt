@@ -11,6 +11,15 @@ enum class PlayerTitle(val minPoints: Int, @StringRes val label: Int) {
     AMBASSADOR(50_000, R.string.title_ambassador),
     ATLAS_MASTER(100_000, R.string.title_atlas_master);
 
+    /** El siguiente título, o null si ya es el más alto. */
+    val next: PlayerTitle? get() = entries.getOrNull(ordinal + 1)
+
+    /** Avance hacia el siguiente título, de 0 a 1 (1 si ya tiene el último). */
+    fun progress(points: Int): Float {
+        val next = next ?: return 1f
+        return ((points - minPoints).toFloat() / (next.minPoints - minPoints)).coerceIn(0f, 1f)
+    }
+
     companion object {
         fun fromPoints(points: Int): PlayerTitle =
             entries.lastOrNull { points >= it.minPoints } ?: TOURIST

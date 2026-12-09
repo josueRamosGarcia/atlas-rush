@@ -7,6 +7,8 @@ import androidx.lifecycle.viewmodel.viewModelFactory
 import com.atlasrush.app.core.connectivity.NetworkMonitor
 import com.atlasrush.app.core.di.appContainer
 import com.atlasrush.app.countries.repository.CountryRepository
+import com.atlasrush.app.daily.entity.DailyStatus
+import com.atlasrush.app.daily.repository.DailyRepository
 import com.atlasrush.app.game.repository.GameRepository
 import com.atlasrush.app.game.repository.MistakeRepository
 import com.atlasrush.app.profile.entity.PlayerTitle
@@ -22,6 +24,7 @@ data class HomeUiState(
     val cachedCountries: Int = 0,
     val mistakes: Int = 0,
     val offline: Boolean = false,
+    val daily: DailyStatus = DailyStatus.UNKNOWN,
 )
 
 class HomeViewModel(
@@ -29,6 +32,7 @@ class HomeViewModel(
     private val countryRepository: CountryRepository,
     mistakeRepository: MistakeRepository,
     private val gameRepository: GameRepository,
+    private val dailyRepository: DailyRepository,
     private val networkMonitor: NetworkMonitor,
 ) : ViewModel() {
 
@@ -37,13 +41,15 @@ class HomeViewModel(
         countryRepository.cachedCount,
         mistakeRepository.count,
         networkMonitor.isOnline,
-    ) { session, countries, mistakes, online ->
+        dailyRepository.status,
+    ) { session, countries, mistakes, online, daily ->
         HomeUiState(
             username = session?.username.orEmpty(),
             title = PlayerTitle.fromPoints(session?.totalPoints ?: 0),
             cachedCountries = countries,
             mistakes = mistakes,
             offline = !online,
+            daily = if (online) daily else DailyStatus.OFFLINE,
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), HomeUiState())
 
@@ -56,9 +62,15 @@ class HomeViewModel(
                     if (countryRepository.count() == 0) countryRepository.sync()
                     // Puntajes jugados sin internet.
                     gameRepository.syncPending()
+                    dailyRepository.refreshStatus()
                 }
             }
         }
+    }
+
+    /** Se llama al volver al Inicio: el reto pudo jugarse o cambiar de día. */
+    fun refreshDaily() {
+        viewModelScope.launch { dailyRepository.refreshStatus() }
     }
 
     companion object {
@@ -69,6 +81,7 @@ class HomeViewModel(
                     appContainer.countryRepository,
                     appContainer.mistakeRepository,
                     appContainer.gameRepository,
+                    appContainer.dailyRepository,
                     appContainer.networkMonitor,
                 )
             }

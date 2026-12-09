@@ -19,4 +19,14 @@ class PlayerTitleTest {
             assertEquals("$points puntos", title, PlayerTitle.fromPoints(points))
         }
     }
+
+    @Test
+    fun elProgresoHaciaElSiguienteTituloVaDeCeroAUno() {
+        assertEquals(0f, PlayerTitle.TOURIST.progress(0), 0.001f)
+        assertEquals(0.5f, PlayerTitle.TOURIST.progress(2_500), 0.001f)
+        assertEquals(0.5f, PlayerTitle.EXPLORER.progress(12_500), 0.001f)
+        assertEquals(1f, PlayerTitle.ATLAS_MASTER.progress(500_000), 0.001f)
+        assertEquals(PlayerTitle.EXPLORER, PlayerTitle.TOURIST.next)
+        assertEquals(null, PlayerTitle.ATLAS_MASTER.next)
+    }
 }

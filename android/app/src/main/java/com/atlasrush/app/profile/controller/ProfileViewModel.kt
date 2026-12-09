@@ -6,33 +6,69 @@ import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.atlasrush.app.auth.repository.AuthRepository
 import com.atlasrush.app.core.di.appContainer
+import com.atlasrush.app.game.entity.GameMode
+import com.atlasrush.app.game.repository.GameRepository
+import com.atlasrush.app.profile.entity.HistoryItem
+import com.atlasrush.app.profile.entity.PlayerDto
 import com.atlasrush.app.profile.entity.PlayerTitle
 import com.atlasrush.app.profile.repository.ProfileRepository
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
-import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 data class ProfileUiState(
     val username: String = "",
     val totalPoints: Int = 0,
     val title: PlayerTitle = PlayerTitle.TOURIST,
+    /** Estadísticas del servidor (la última copia guardada si no hay internet); null si nunca se bajaron. */
+    val stats: PlayerDto? = null,
+    /** Mejores estrellas: modo → (nivel → estrellas). */
+    val progress: Map<GameMode, Map<Int, Int>> = emptyMap(),
+    val history: List<HistoryItem> = emptyList(),
+    val historyLoading: Boolean = true,
 )
 
 class ProfileViewModel(
     private val profileRepository: ProfileRepository,
+    private val gameRepository: GameRepository,
     private val authRepository: AuthRepository,
 ) : ViewModel() {
 
-    val state = profileRepository.session
-        .map { session ->
-            val points = session?.totalPoints ?: 0
-            ProfileUiState(session?.username.orEmpty(), points, PlayerTitle.fromPoints(points))
-        }
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), ProfileUiState())
+    private val history = MutableStateFlow<List<HistoryItem>?>(null)
+
+    val state = combine(
+        profileRepository.session,
+        profileRepository.cachedStats,
+        gameRepository.progress,
+        history,
+    ) { session, stats, progress, history ->
+        val points = session?.totalPoints ?: 0
+        ProfileUiState(
+            username = session?.username.orEmpty(),
+            totalPoints = points,
+            title = PlayerTitle.fromPoints(points),
+            stats = stats,
+            progress = progress,
+            history = history.orEmpty(),
+            historyLoading = history == null,
+        )
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), ProfileUiState())
 
     init {
-        viewModelScope.launch { profileRepository.refresh() }
+        refresh()
+    }
+
+    /** Envía puntajes pendientes y vuelve a pedir perfil, progreso e historial. */
+    fun refresh() {
+        viewModelScope.launch {
+            gameRepository.syncPending()
+            profileRepository.refresh()
+            gameRepository.syncProgress()
+            history.update { profileRepository.history() }
+        }
     }
 
     /** Al borrar la sesión, la navegación regresa sola a Login. */
@@ -43,7 +79,11 @@ class ProfileViewModel(
     companion object {
         val Factory = viewModelFactory {
             initializer {
-                ProfileViewModel(appContainer.profileRepository, appContainer.authRepository)
+                ProfileViewModel(
+                    appContainer.profileRepository,
+                    appContainer.gameRepository,
+                    appContainer.authRepository,
+                )
             }
         }
     }
