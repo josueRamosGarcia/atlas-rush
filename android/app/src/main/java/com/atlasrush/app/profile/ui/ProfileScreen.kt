@@ -11,7 +11,9 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AccountCircle
+import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.material3.Card
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
@@ -25,9 +27,11 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.core.os.LocaleListCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.atlasrush.app.R
+import com.atlasrush.app.core.ui.components.currentLanguage
 import com.atlasrush.app.core.ui.components.regionLabel
 import com.atlasrush.app.game.entity.GameMode
 import com.atlasrush.app.game.entity.Level
@@ -57,6 +61,7 @@ fun ProfileScreen(
         Stats(state)
         Progress(state)
         History(state)
+        LanguageSelector()
         OutlinedButton(onClick = viewModel::logout, modifier = Modifier.fillMaxWidth()) {
             Text(stringResource(R.string.profile_logout))
         }
@@ -138,6 +143,30 @@ private fun Progress(state: ProfileUiState) {
                     LinearProgressIndicator(
                         progress = { total.toFloat() / max },
                         modifier = Modifier.fillMaxWidth(),
+                    )
+                }
+            }
+        }
+    }
+}
+
+/** Cambia el idioma de toda la app; Android vuelve a crear la pantalla con los textos nuevos. */
+@Composable
+private fun LanguageSelector() {
+    val current = currentLanguage()
+    Card(modifier = Modifier.fillMaxWidth()) {
+        Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Text(stringResource(R.string.profile_language_title), style = MaterialTheme.typography.titleMedium)
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                listOf("es" to R.string.language_spanish, "en" to R.string.language_english).forEach { (tag, label) ->
+                    FilterChip(
+                        selected = current == tag,
+                        onClick = {
+                            if (current != tag) {
+                                AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(tag))
+                            }
+                        },
+                        label = { Text(stringResource(label)) },
                     )
                 }
             }

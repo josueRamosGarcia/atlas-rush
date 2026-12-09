@@ -1,0 +1,38 @@
+name: Release
+
+# CD: cada merge a main publica un APK en GitHub Releases.
+# (El backend se despliega solo: Render hace auto-deploy desde main.)
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Publicar APK
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Dar permiso de ejecución a gradlew
+        run: chmod +x android/gradlew
+      - name: Compilar APK
+        working-directory: android
+        run: ./gradlew assembleDebug
+      - name: Renombrar el APK
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk AtlasRush.apk
+      - name: Crear el Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: build-${{ github.run_number }}
+          name: Atlas Rush build ${{ github.run_number }}
+          body: |
+            APK de Atlas Rush generado automáticamente desde `main` (commit ${{ github.sha }}).
+            Descarga `AtlasRush.apk` e instálalo en tu celular Android.
+          files: AtlasRush.apk

@@ -59,6 +59,17 @@ El Reto diario sigue como "Próximamente" (Fase 4).
 
 **Pendiente del usuario:** hacer merge del PR y probar en el celular (ver "Qué probar" en el PR).
 
+## Fase 5 — Multilenguaje, CI/CD y documentación (rama `feature/fase-5-i18n-cicd`)
+- [x] 1. Inglés completo (`values-en/strings.xml`) y selector Español/English en el Perfil
+- [x] 2. Manifest: `localeConfig` y `AppLocalesMetadataHolderService`; prueba de que es/en tengan las mismas claves
+- [x] 3. `ci.yml` (pytest + JUnit + APK) y `release.yml` (Release con `AtlasRush.apk`)
+- [x] 4. Ícono propio (globo con rayo) en lugar del robot de Android
+- [x] 5. README (badges, instalar APK, CI/CD), ARQUITECTURA y VIBECODING
+- [x] 6. `assembleDebug` y 69 pruebas de la app + 34 del backend en verde; Pull Request
+
+**Pendiente del usuario:** probar el cambio de idioma en el celular, ver los checks en el PR y,
+tras el merge, descargar el APK desde Releases. Quedan las Fases 6 (opcional) y 7.
+
 ## Decisiones tomadas (respetarlas en las fases siguientes)
 - **Combo:** el multiplicador usa los aciertos seguidos *antes* de la pregunta actual:
   aciertos 1–3 → ×1, 4–6 → ×2, 7 en adelante → ×3. El `GameEngine` de la app debe hacer igual.
@@ -102,4 +113,7 @@ El Reto diario sigue como "Próximamente" (Fase 4).
 - **Reto diario:** la app calcula puntos y combo solo para mostrarlos; los que valen son los del servidor.
 - **Perfil sin internet:** las estadísticas son la última copia guardada (DataStore, `profile_cache`);
   el historial sale de Room. Se borran al iniciar sesión con otra cuenta.
-- **Idioma:** el selector sigue pendiente (Fase 5); el Perfil no lo tiene todavía.
+- **Idioma:** el selector está en el Perfil y usa `AppCompatDelegate` (la app se recrea al cambiar).
+  El idioma por defecto es el del celular si es español o inglés; otro idioma cae en español.
+- **Íconos:** se borraron los `.webp` del robot; con minSdk 26 basta el ícono adaptable vectorial.
+- **CI/CD:** el APK publicado es de *debug* (sin keystore, para no manejar secretos).

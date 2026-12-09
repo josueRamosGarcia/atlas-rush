@@ -19,7 +19,7 @@ fun regionLabel(region: String?): Int = when (region) {
     else -> R.string.region_world
 }
 
-/** Idioma con el que se muestra la app: "en" o "es" (el selector llega en la Fase 5). */
+/** Idioma con el que se muestra la app: "en" o "es". */
 @Composable
 fun currentLanguage(): String =
     if (LocalConfiguration.current.locales[0].language == "en") "en" else "es"

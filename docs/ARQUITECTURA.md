@@ -1,4 +1,4 @@
-# Arquitectura (borrador)
+# Arquitectura
 
 ```mermaid
 flowchart LR
@@ -65,3 +65,22 @@ tecnología usa. Dentro de cada funcionalidad hay capas:
 ## Seguridad
 Contraseñas con bcrypt, sesiones con JWT, índices únicos (usuario y reto diario por día),
 validación de datos y secretos solo en variables de entorno. El reto diario lo califica el servidor.
+
+
+## Idiomas (es / en)
+- Todos los textos están en `res/values/strings.xml` (español, por defecto) y
+  `res/values-en/strings.xml` (inglés). Una prueba (`StringsParityTest`) falla si falta una clave en alguno.
+- El selector del Perfil llama `AppCompatDelegate.setApplicationLocales`; por eso `MainActivity` es
+  `AppCompatActivity` y el tema hereda de AppCompat. `locales_config.xml` y el servicio
+  `AppLocalesMetadataHolderService` guardan la elección (también en Android < 13).
+- Los nombres de países usan `name_es` o `name_en`, y Wikipedia se consulta en `es` o `en`.
+- El título del jugador se calcula en la app desde los puntos (`PlayerTitle`) para poder traducirlo.
+
+## CI/CD
+```mermaid
+flowchart LR
+    PR[Pull Request] --> CI[ci.yml<br/>pytest + JUnit + APK]
+    M[Merge a main] --> CI
+    M --> REL[release.yml<br/>GitHub Release con AtlasRush.apk]
+    M --> R[Render<br/>auto-deploy del backend]
+```
