@@ -55,7 +55,7 @@ Cada merge a `main` publica un Release nuevo (`build-N`) automáticamente.
 
 ## Documentación
 [Plan](docs/PLAN_AGENTE.md) · [Progreso](docs/PROGRESO.md) · [Arquitectura](docs/ARQUITECTURA.md) ·
-[Uso de IA (vibecoding)](docs/VIBECODING.md)
+[Uso de IA (vibecoding)](docs/VIBECODING.md) · [Presentación y demo](docs/PRESENTACION.md)
 
 ## Estado
 Backend y app completos: campaña, reto diario, ranking, perfil, Atlas con Wikipedia, modo sin

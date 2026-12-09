@@ -10,7 +10,7 @@ class ScoreRepository:
         return score
 
     def latest(self, player_id: str, limit: int) -> list[dict]:
-        return list(self.collection.find({"player_id": player_id}).sort("created_at", -1).limit(limit))
+        return list(self.collection.find({"player_id": player_id}).sort([("created_at", -1), ("_id", -1)]).limit(limit))
 
     def best_stars(self, player_id: str) -> list[dict]:
         return list(
