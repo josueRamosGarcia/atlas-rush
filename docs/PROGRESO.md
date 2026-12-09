@@ -49,6 +49,16 @@ Merge hecho (PR #2).
 celular (se instaló por USB, pero estaba bloqueado y no se pudo revisar la pantalla).
 El Reto diario sigue como "Próximamente" (Fase 4).
 
+## Fase 4 — Reto diario, Ranking y Perfil (rama `feature/fase-4-ranking-perfil`)
+- [x] 1. Reto diario: carga `/daily`, 10 preguntas de 12 s sin vidas, envío a `/daily/submit`, resultado y posición
+- [x] 2. Tarjeta del Inicio con el estado del reto (disponible / ya jugado / necesita internet)
+- [x] 3. Ranking: pestañas Global / Por nivel / Diario, "Tu posición" y pull-to-refresh
+- [x] 4. Perfil: estadísticas, barra al siguiente título, progreso por modo e historial (API con respaldo en Room)
+- [x] 5. Los puntajes pendientes se envían al abrir Ranking y Perfil
+- [x] 6. Backend sin cambios (34 pruebas en verde); `assembleDebug` y 68 pruebas de la app en verde; Pull Request
+
+**Pendiente del usuario:** hacer merge del PR y probar en el celular (ver "Qué probar" en el PR).
+
 ## Decisiones tomadas (respetarlas en las fases siguientes)
 - **Combo:** el multiplicador usa los aciertos seguidos *antes* de la pregunta actual:
   aciertos 1–3 → ×1, 4–6 → ×2, 7 en adelante → ×3. El `GameEngine` de la app debe hacer igual.
@@ -86,3 +96,10 @@ El Reto diario sigue como "Próximamente" (Fase 4).
 - **Repaso:** rondas de hasta 10 errores al azar; fallar en el repaso suma otro error.
 - **Resultado:** pasa de la partida a Resultados en memoria (`LastGameStore`) y se entrega una sola vez,
   para que el puntaje nunca se envíe dos veces.
+- **Reto diario:** si sales a media partida no se envía nada, así que puedes volver a intentarlo ese día
+  (el servidor solo cuenta el envío final). Los fallos del reto también van a "Repasar errores".
+  Si pasa la medianoche UTC jugando, el servidor responde 400 y la app avisa que ese reto ya no cuenta.
+- **Reto diario:** la app calcula puntos y combo solo para mostrarlos; los que valen son los del servidor.
+- **Perfil sin internet:** las estadísticas son la última copia guardada (DataStore, `profile_cache`);
+  el historial sale de Room. Se borran al iniciar sesión con otra cuenta.
+- **Idioma:** el selector sigue pendiente (Fase 5); el Perfil no lo tiene todavía.

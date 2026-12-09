@@ -78,4 +78,50 @@ class ApiContractTest {
             safeApiCall<Unit> { throw HttpException(Response.error<Unit>(409, "".toResponseBody())) },
         )
     }
+
+    @Test
+    fun leeElRetoDiarioYSuRespuesta() {
+        val challenge = json.decodeFromString<com.atlasrush.app.daily.entity.DailyChallengeDto>(
+            """{"date":"2026-12-07","seconds_per_question":12,"already_played":false,
+            "questions":[{"id":"2026-12-07-0","type":"FLAG_TO_COUNTRY","country_code":"MX",
+            "options":["BR","MX","PE","CA"]}]}"""
+        )
+        assertEquals("MX", challenge.questions.first().countryCode)
+        val sent = json.encodeToString(
+            com.atlasrush.app.daily.entity.DailySubmitRequestDto.serializer(),
+            com.atlasrush.app.daily.entity.DailySubmitRequestDto(
+                listOf(com.atlasrush.app.daily.entity.DailyAnswerDto("2026-12-07-0", null, 0)),
+            ),
+        )
+        assertEquals(true, sent.contains("\"question_id\"") && sent.contains("\"time_left_sec\""))
+        val result = json.decodeFromString<com.atlasrush.app.daily.entity.DailySubmitResponseDto>(
+            """{"correct":8,"points":3040,"position":3}"""
+        )
+        assertEquals(3, result.position)
+    }
+
+    @Test
+    fun leeLosRankingsYElPerfilCompleto() {
+        val ranking = json.decodeFromString<com.atlasrush.app.ranking.entity.RankingDto>(
+            """{"mode":"MIXED","level":2,"entries":[{"position":1,"username":"ana_23","points":6450}],
+            "me":{"position":1,"points":6450}}"""
+        )
+        assertEquals("ana_23", ranking.entries.first().username)
+        assertEquals(1, ranking.me?.position)
+        val anonymous = json.decodeFromString<com.atlasrush.app.ranking.entity.RankingDto>("""{"entries":[],"me":null}""")
+        assertEquals(null, anonymous.me)
+
+        val me = json.decodeFromString<com.atlasrush.app.profile.entity.PlayerDto>(
+            """{"id":"1","username":"ana_23","total_points":6450,"games_played":4,"correct_answers":31,
+            "total_answers":40,"best_combo":8,"title":"Explorador","accuracy":77.5}"""
+        )
+        assertEquals(77.5, me.accuracy, 0.001)
+        assertEquals(4, me.gamesPlayed)
+
+        val history = json.decodeFromString<List<com.atlasrush.app.profile.entity.ScoreHistoryDto>>(
+            """[{"id":"1","mode":"MIXED","level":2,"correct":9,"total":10,"points":3200,"max_combo":7,
+            "stars":2,"game_over":false,"duration_sec":74,"created_at":"2026-12-07T18:30:00Z"}]"""
+        )
+        assertEquals(2, history.first().stars)
+    }
 }

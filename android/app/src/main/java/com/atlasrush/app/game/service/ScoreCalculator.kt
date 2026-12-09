@@ -25,8 +25,12 @@ object ScoreCalculator {
      * Puntos de un acierto: (100 + 10 × segundosRestantes) × multiplicador.
      * Los segundos se limitan al tiempo del nivel, así el comodín +5 s no rompe el máximo de 750.
      */
-    fun pointsFor(secondsLeft: Int, streakBefore: Int, level: Level): Int {
-        val seconds = secondsLeft.coerceIn(0, level.secondsPerQuestion)
+    fun pointsFor(secondsLeft: Int, streakBefore: Int, level: Level): Int =
+        pointsFor(secondsLeft, streakBefore, level.secondsPerQuestion)
+
+    /** Igual que arriba pero con el tiempo máximo dado (el reto diario usa 12 s). */
+    fun pointsFor(secondsLeft: Int, streakBefore: Int, maxSeconds: Int): Int {
+        val seconds = secondsLeft.coerceIn(0, maxSeconds)
         return (100 + 10 * seconds) * multiplier(streakBefore)
     }
 

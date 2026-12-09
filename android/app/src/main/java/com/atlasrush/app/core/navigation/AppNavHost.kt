@@ -101,7 +101,12 @@ fun AppNavHost() {
                 CountryDetailScreen(onBack = { navController.popBackStack() })
             }
             composable(Routes.PROFILE) { ProfileScreen() }
-            composable(Routes.DAILY) { DailyScreen() }
+            composable(Routes.DAILY) {
+                DailyScreen(
+                    onBack = { navController.popBackStack() },
+                    onRanking = { navController.openTab(Tab.RANKING) },
+                )
+            }
 
             // Campaña: modo → nivel → partida → resultados.
             composable(Routes.CAMPAIGN) {

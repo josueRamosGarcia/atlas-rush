@@ -27,10 +27,13 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.atlasrush.app.R
 import com.atlasrush.app.core.ui.components.OfflineBanner
+import com.atlasrush.app.daily.entity.DailyStatus
 import com.atlasrush.app.home.controller.HomeViewModel
 
 @Composable
@@ -43,6 +46,7 @@ fun HomeScreen(
     viewModel: HomeViewModel = viewModel(factory = HomeViewModel.Factory),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+    LifecycleEventEffect(Lifecycle.Event.ON_START) { viewModel.refreshDaily() }
 
     Column(
         modifier = modifier
@@ -71,7 +75,14 @@ fun HomeScreen(
         HomeCard(
             Icons.Filled.Event,
             stringResource(R.string.home_daily),
-            stringResource(R.string.home_daily_description),
+            stringResource(
+                when (state.daily) {
+                    DailyStatus.PLAYED -> R.string.home_daily_played
+                    DailyStatus.OFFLINE -> R.string.home_daily_offline
+                    DailyStatus.AVAILABLE -> R.string.home_daily_available
+                    DailyStatus.UNKNOWN -> R.string.home_daily_description
+                },
+            ),
             onDaily,
         )
         HomeCard(

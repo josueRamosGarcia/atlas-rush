@@ -26,6 +26,13 @@ class SessionStore(private val context: Context) {
     /** Idioma elegido ("es" o "en"); el selector llega en la Fase 5. */
     val language: Flow<String?> = context.dataStore.data.map { it[LANGUAGE] }
 
+    /** Última copia del perfil que mandó el servidor (JSON), para verlo sin internet. */
+    val profileCache: Flow<String?> = context.dataStore.data.map { it[PROFILE_CACHE] }
+
+    suspend fun saveProfileCache(text: String) {
+        context.dataStore.edit { if (it[TOKEN] != null) it[PROFILE_CACHE] = text }
+    }
+
     suspend fun currentToken(): String? = session.first()?.token
 
     suspend fun save(token: String, username: String, totalPoints: Int) {
@@ -33,6 +40,7 @@ class SessionStore(private val context: Context) {
             it[TOKEN] = token
             it[USERNAME] = username
             it[TOTAL_POINTS] = totalPoints
+            it.remove(PROFILE_CACHE) // las estadísticas guardadas eran de otra cuenta
         }
     }
 
@@ -54,6 +62,7 @@ class SessionStore(private val context: Context) {
                 it.remove(TOKEN)
                 it.remove(USERNAME)
                 it.remove(TOTAL_POINTS)
+                it.remove(PROFILE_CACHE)
             }
         }
     }
@@ -62,6 +71,7 @@ class SessionStore(private val context: Context) {
         val TOKEN = stringPreferencesKey("token")
         val USERNAME = stringPreferencesKey("username")
         val TOTAL_POINTS = intPreferencesKey("total_points")
+        val PROFILE_CACHE = stringPreferencesKey("profile_cache")
         val LANGUAGE = stringPreferencesKey("language")
     }
 }

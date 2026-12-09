@@ -12,10 +12,12 @@ import com.atlasrush.app.core.session.SessionStore
 import com.atlasrush.app.countries.repository.CountryRepository
 import com.atlasrush.app.countries.repository.WikipediaApi
 import com.atlasrush.app.countries.service.CountryInfoService
+import com.atlasrush.app.daily.repository.DailyRepository
 import com.atlasrush.app.game.repository.GameRepository
 import com.atlasrush.app.game.repository.LastGameStore
 import com.atlasrush.app.game.repository.MistakeRepository
 import com.atlasrush.app.profile.repository.ProfileRepository
+import com.atlasrush.app.ranking.repository.RankingRepository
 import kotlinx.serialization.json.Json
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
@@ -68,7 +70,7 @@ class AppContainer(context: Context) {
 
     val authRepository = AuthRepository(api, sessionStore)
     val countryRepository = CountryRepository(api, database.countryDao())
-    val profileRepository = ProfileRepository(api, sessionStore)
+    val profileRepository = ProfileRepository(api, sessionStore, database.gameHistoryDao())
     val gameRepository = GameRepository(
         api,
         sessionStore,
@@ -78,6 +80,8 @@ class AppContainer(context: Context) {
         database.progressDao(),
     )
     val mistakeRepository = MistakeRepository(sessionStore, database.mistakeDao())
+    val dailyRepository = DailyRepository(api, sessionStore)
+    val rankingRepository = RankingRepository(api)
     val lastGameStore = LastGameStore()
     val countryInfoService = CountryInfoService(wikipediaApi)
 

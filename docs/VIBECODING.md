@@ -51,6 +51,20 @@ compartidas con el backend (la app calcula puntos y estrellas igual que `scores/
 **Resultado (3b):** pantallas de modos, niveles, partida (temporizador, comodines, colores,
 vibración, diálogo de salida), resultados, repaso y Atlas con ficha de Wikipedia; 59 pruebas en verde.
 
+### Fase 4 — Reto diario, Ranking y Perfil
+**Prompt exacto:**
+> Lee docs/PLAN_AGENTE.md (y docs/PROGRESO.md) y ejecuta la FASE 4. Registra este prompt en docs/VIBECODING.md y al terminar dime qué probar.
+
+**Objetivo:** reto diario calificado por el servidor, tres rankings con tu posición y un perfil con
+estadísticas, progreso e historial.
+
+**Técnicas aplicadas:** plan por fases como contexto, bitácora `PROGRESO.md` para retomar y respetar
+decisiones anteriores (combo, puerto, cola offline), reutilización de componentes ya probados
+(`QuestionContent`, reglas de `ScoreCalculator`) y lógica pura separada (`DailyRun`) para probarla.
+
+**Resultado:** pantallas de reto, ranking y perfil conectadas a la API existente (el backend no
+necesitó cambios); 9 pruebas nuevas (68 en total) y 34 del backend en verde.
+
 ## 4. Iteraciones y correcciones
 | Fase | Problema | Cómo se corrigió |
 |---|---|---|
@@ -65,6 +79,7 @@ vibración, diálogo de salida), resultados, repaso y Atlas con ficha de Wikiped
 | 3b | En Wikipedia, "Georgia" (inglés) y "Congo" llevaban a páginas de desambiguación y "Micronesia" a la región | El agente consultó los 194 países en la API real y agregó títulos especiales para esos casos |
 | 3b | El celular conectado estaba bloqueado: no se pudo ver la app | Se instaló y se revisó el registro (sin errores); la prueba visual queda para el humano |
 | 3a | El plan no decía si "Saltar" corta la racha ni cómo se combina +5 s con el máximo de 750 | El agente decidió (no la corta; los segundos se limitan al tiempo del nivel), lo probó y lo anotó en `PROGRESO.md` |
+| 4 | El plan pide "historial con API y respaldo en Room" pero el perfil completo solo existe en la API | Se guarda la última copia del perfil en DataStore y el historial local sale de Room |
 
 ## 5. Reflexión
 **Lo que hizo bien la IA:** generar la estructura por capas, las pruebas y la documentación,
