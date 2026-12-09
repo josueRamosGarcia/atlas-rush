@@ -36,4 +36,37 @@
     <string name="title_cartographer">Cartógrafo</string>
     <string name="title_ambassador">Embajador</string>
     <string name="title_atlas_master">Maestro del Atlas</string>
+
+    <!-- Splash -->
+    <string name="splash_loading">Cargando…</string>
+    <string name="splash_waking_server">Despertando servidor…</string>
+    <string name="splash_needs_connection">Necesitas internet la primera vez para descargar los países.</string>
+
+    <!-- Pestañas -->
+    <string name="tab_play">Jugar</string>
+    <string name="tab_ranking">Ranking</string>
+    <string name="tab_atlas">Atlas</string>
+    <string name="tab_profile">Perfil</string>
+
+    <!-- Inicio -->
+    <string name="home_greeting">¡Hola, %1$s!</string>
+    <string name="home_campaign">Campaña</string>
+    <string name="home_campaign_description">6 niveles por región</string>
+    <string name="home_daily">Reto diario</string>
+    <string name="home_daily_description">10 preguntas iguales para todos</string>
+    <string name="home_review">Repasar errores</string>
+    <string name="home_review_description">Practica lo que fallaste</string>
+    <string name="home_atlas">Atlas</string>
+    <string name="home_atlas_description">Explora los países</string>
+    <plurals name="home_cached_countries">
+        <item quantity="one">%1$d país disponible sin internet</item>
+        <item quantity="other">%1$d países disponibles sin internet</item>
+    </plurals>
+
+    <!-- Perfil -->
+    <plurals name="profile_points">
+        <item quantity="one">%1$d punto</item>
+        <item quantity="other">%1$d puntos</item>
+    </plurals>
+    <string name="profile_logout">Cerrar sesión</string>
 </resources>
