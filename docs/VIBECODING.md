@@ -22,6 +22,18 @@ pasos y verificación automática (pytest y prueba real contra la base en la nub
 
 **Resultado:** API FastAPI con Swagger, 34 pruebas en verde y flujo completo verificado en MongoDB Atlas.
 
+### Fase 2 — App: arquitectura, autenticación y caché de países
+**Prompt exacto:**
+> Lee docs/PLAN_AGENTE.md (y docs/PROGRESO.md) y ejecuta la FASE 2. La URL de mi API en Render es: https://atlas-rush-api.onrender.com/ . Sigue las reglas y el flujo de Git del plan, compila con gradlew en cada paso y registra este prompt en docs/VIBECODING.md. Al terminar crea el PR y dime qué probar.
+
+**Objetivo:** una app instalable con registro, inicio de sesión y países guardados para usar sin internet.
+
+**Técnicas aplicadas:** retomar contexto desde `PROGRESO.md`, dato concreto en el prompt (URL de
+la API), verificación en cada paso (compilar con Gradle) y commits pequeños.
+
+**Resultado:** app en Kotlin + Compose con Screaming Architecture, Retrofit, Room y DataStore;
+compila y pasan 11 pruebas unitarias. Falta la prueba manual en un dispositivo.
+
 ## 4. Iteraciones y correcciones
 | Fase | Problema | Cómo se corrigió |
 |---|---|---|
@@ -29,6 +41,8 @@ pasos y verificación automática (pytest y prueba real contra la base en la nub
 | 1 | Un comando para crear muchos archivos era demasiado largo para Windows | El agente lo dividió en partes |
 | 1 | El puerto 8000 estaba ocupado por una redirección de Windows | El agente identificó la causa y usó el 8001 sin tocar la configuración |
 | 1 | El plan no precisaba si el combo cuenta la pregunta actual | El agente eligió una interpretación y la anotó en `PROGRESO.md` |
+| 2 | Un reemplazo automático dejó mal un `import` en `MainActivity` | La compilación lo detectó y el agente lo corrigió antes del commit |
+| 2 | La API gratuita tardó 37 s en despertar | Tiempos de espera de 60 s y aviso "Despertando servidor…" |
 
 ## 5. Reflexión
 **Lo que hizo bien la IA:** generar la estructura por capas, las pruebas y la documentación,

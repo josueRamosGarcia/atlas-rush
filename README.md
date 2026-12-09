@@ -34,4 +34,5 @@ docs/      Plan, progreso, arquitectura y uso de IA
 - **App:** abre la carpeta `android/` en Android Studio y pulsa *Run*.
 
 ## Estado
-Backend listo (Fase 1). La app se construye en las siguientes fases: ver [docs/PROGRESO.md](docs/PROGRESO.md).
+Backend desplegado (Fase 1, [Swagger](https://atlas-rush-api.onrender.com/docs)) y app base con
+cuentas y países sin conexión (Fase 2). El juego llega en las siguientes fases: ver [docs/PROGRESO.md](docs/PROGRESO.md).
