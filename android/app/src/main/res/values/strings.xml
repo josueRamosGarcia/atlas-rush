@@ -203,4 +203,9 @@
     <string name="profile_history_title">Últimas partidas</string>
     <string name="profile_history_loading">Cargando…</string>
     <string name="profile_history_empty">Aún no has jugado ninguna partida.</string>
+
+    <!-- Fase 5: idioma -->
+    <string name="profile_language_title">Idioma</string>
+    <string name="language_spanish">Español</string>
+    <string name="language_english">English</string>
 </resources>

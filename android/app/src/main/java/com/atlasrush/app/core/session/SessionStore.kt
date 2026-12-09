@@ -23,7 +23,7 @@ class SessionStore(private val context: Context) {
         Session(token, prefs[USERNAME].orEmpty(), prefs[TOTAL_POINTS] ?: 0)
     }
 
-    /** Idioma elegido ("es" o "en"); el selector llega en la Fase 5. */
+    /** Idioma elegido ("es" o "en"). El idioma real lo guarda AppCompat; esto es solo un respaldo. */
     val language: Flow<String?> = context.dataStore.data.map { it[LANGUAGE] }
 
     /** Última copia del perfil que mandó el servidor (JSON), para verlo sin internet. */

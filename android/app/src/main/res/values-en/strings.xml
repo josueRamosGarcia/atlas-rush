@@ -1,0 +1,211 @@
+<resources>
+    <string name="app_name">Atlas Rush</string>
+
+    <string name="action_retry">Retry</string>
+    <string name="offline_banner">Offline mode: using saved data.</string>
+    <string name="coming_soon">Coming soon</string>
+
+    <string name="action_back">Back</string>
+    <string name="action_home">Home</string>
+
+    <!-- Regions -->
+    <string name="region_all">All</string>
+    <string name="region_americas">Americas</string>
+    <string name="region_europe">Europe</string>
+    <string name="region_asia">Asia</string>
+    <string name="region_africa">Africa</string>
+    <string name="region_oceania">Oceania</string>
+    <string name="region_world">World</string>
+
+    <!-- Game modes -->
+    <string name="modes_title">Choose a mode</string>
+    <string name="mode_flag_to_country">Flag → Country</string>
+    <string name="mode_flag_to_country_description">You see a flag and pick the country</string>
+    <string name="mode_country_to_capital">Country → Capital</string>
+    <string name="mode_country_to_capital_description">You see a country and pick its capital</string>
+    <string name="mode_country_to_flag">Country → Flag</string>
+    <string name="mode_country_to_flag_description">You see a country and pick its flag</string>
+    <string name="mode_mixed">Mixed</string>
+    <string name="mode_mixed_description">Each question is a random type</string>
+
+    <!-- Levels -->
+    <string name="level_number">Level %1$d</string>
+    <string name="level_seconds">%1$d s per question</string>
+    <string name="level_locked">Earn at least 1 star on the previous level</string>
+    <string name="level_stars">%1$d of 3 stars</string>
+
+    <!-- Game -->
+    <string name="game_question_number">%1$d/%2$d</string>
+    <string name="game_lives">Lives: %1$d</string>
+    <string name="game_points">%1$d pts</string>
+    <string name="game_multiplier">×%1$d</string>
+    <string name="game_streak">Streak: %1$d</string>
+    <string name="game_seconds_left">%1$d s</string>
+    <string name="game_prompt_flag">Which country does this flag belong to?</string>
+    <string name="game_prompt_capital">What is the capital of %1$s?</string>
+    <string name="game_prompt_country_flag">Which is the flag of %1$s?</string>
+    <string name="game_flag_description">Flag of the question</string>
+    <string name="game_option_description">Option %1$d</string>
+    <string name="game_correct">Correct!</string>
+    <string name="game_wrong">Wrong</string>
+    <string name="game_timeout">Time\'s up!</string>
+    <string name="game_points_earned">+%1$d points</string>
+    <string name="lifeline_fifty_fifty">50/50</string>
+    <string name="lifeline_extra_time">+5 s</string>
+    <string name="lifeline_skip">Skip</string>
+    <string name="game_exit">Leave the game</string>
+    <string name="game_exit_title">Leave the game?</string>
+    <string name="game_exit_message">You will lose your progress in this game and the score will not be saved.</string>
+    <string name="game_exit_confirm">Leave</string>
+    <string name="game_exit_cancel">Keep playing</string>
+    <string name="game_not_enough_countries">There are no saved countries. Connect to the internet and reopen the app.</string>
+
+    <!-- Results -->
+    <string name="result_completed">Level completed!</string>
+    <string name="result_game_over">Game Over</string>
+    <string name="result_new_record">New record!</string>
+    <string name="result_points">%1$d points</string>
+    <string name="result_correct">Correct: %1$d of %2$d</string>
+    <string name="result_best_combo">Best combo: %1$d</string>
+    <string name="result_stars">%1$d of 3 stars</string>
+    <string name="result_sending">Sending score…</string>
+    <string name="result_sent">Score saved to the cloud</string>
+    <string name="result_queued">No connection: it will be sent when you are online.</string>
+    <string name="result_rejected">The server did not accept the score.</string>
+    <string name="result_missed_title">Countries you missed</string>
+    <string name="result_learn_more">Learn more</string>
+    <string name="result_retry">Try again</string>
+    <string name="result_next_level">Next level</string>
+    <string name="result_unavailable">There are no results to show.</string>
+
+    <!-- Review -->
+    <string name="review_title">Review mistakes</string>
+    <string name="review_empty">You have no pending mistakes! Play the campaign and the questions you miss will show up here.</string>
+    <string name="review_rule">No lives or timer. A question leaves the list after 2 correct answers in a row.</string>
+    <string name="review_finished">Review finished</string>
+    <string name="review_score">You got %1$d of %2$d right</string>
+    <string name="review_again">Review again</string>
+
+    <!-- Atlas -->
+    <string name="atlas_search">Search country or capital</string>
+    <string name="atlas_empty">No countries found.</string>
+    <string name="country_capital">Capital</string>
+    <string name="country_region">Region</string>
+    <string name="country_subregion">Subregion</string>
+    <string name="country_area">Area</string>
+    <string name="country_area_value">%1$s km²</string>
+    <string name="country_flag_description">Flag of %1$s</string>
+    <string name="country_wikipedia_title">About this country</string>
+    <string name="country_wikipedia_source">Source: Wikipedia</string>
+    <string name="country_wikipedia_image">Wikipedia image about %1$s</string>
+    <string name="country_wikipedia_missing">Wikipedia has no summary for this country right now.</string>
+    <string name="country_wikipedia_offline">Connect to the internet to read about this country on Wikipedia.</string>
+    <string name="country_not_found">Country not found.</string>
+
+    <!-- Login and register -->
+    <string name="login_title">Sign in</string>
+    <string name="login_submit">Sign in</string>
+    <string name="login_go_register">Don\'t have an account? Sign up</string>
+    <string name="register_title">Create your account</string>
+    <string name="register_submit">Create account</string>
+    <string name="register_go_login">I already have an account</string>
+    <string name="auth_username">Username</string>
+    <string name="auth_password">Password</string>
+    <string name="auth_toggle_password">Show or hide the password</string>
+    <string name="auth_loading_hint">If the server is asleep it can take up to a minute.</string>
+
+    <!-- Errors -->
+    <string name="error_username_empty">Enter your username</string>
+    <string name="error_username_format">3 to 20 letters, numbers or _</string>
+    <string name="error_password_empty">Enter your password</string>
+    <string name="error_password_short">At least 6 characters</string>
+    <string name="error_password_long">The password is too long</string>
+    <string name="error_bad_credentials">Wrong username or password</string>
+    <string name="error_username_taken">That username already exists</string>
+    <string name="error_invalid_data">Check the data you entered</string>
+    <string name="error_no_connection">Cannot reach the server. Check your internet and try again.</string>
+    <string name="error_server_unavailable">The server is unavailable. Try again in a moment.</string>
+    <string name="error_unexpected">Something went wrong. Try again.</string>
+
+    <!-- Titles by points -->
+    <string name="title_tourist">Tourist</string>
+    <string name="title_explorer">Explorer</string>
+    <string name="title_cartographer">Cartographer</string>
+    <string name="title_ambassador">Ambassador</string>
+    <string name="title_atlas_master">Atlas Master</string>
+
+    <!-- Splash -->
+    <string name="splash_loading">Loading…</string>
+    <string name="splash_waking_server">Waking up the server…</string>
+    <string name="splash_needs_connection">You need internet the first time to download the countries.</string>
+
+    <!-- Tabs -->
+    <string name="tab_play">Play</string>
+    <string name="tab_ranking">Ranking</string>
+    <string name="tab_atlas">Atlas</string>
+    <string name="tab_profile">Profile</string>
+
+    <!-- Home -->
+    <string name="home_greeting">Hi, %1$s!</string>
+    <string name="home_campaign">Campaign</string>
+    <string name="home_campaign_description">6 levels by region</string>
+    <string name="home_daily">Daily challenge</string>
+    <string name="home_daily_description">10 questions, the same for everyone</string>
+    <string name="home_review">Review mistakes</string>
+    <string name="home_review_description">Practice what you missed</string>
+    <string name="home_atlas">Atlas</string>
+    <string name="home_atlas_description">Explore the countries</string>
+    <plurals name="home_cached_countries">
+        <item quantity="one">%1$d country available offline</item>
+        <item quantity="other">%1$d countries available offline</item>
+    </plurals>
+
+    <!-- Profile -->
+    <plurals name="profile_points">
+        <item quantity="one">%1$d point</item>
+        <item quantity="other">%1$d points</item>
+    </plurals>
+    <string name="profile_logout">Sign out</string>
+
+    <!-- Daily challenge -->
+    <string name="home_daily_available">Available! 10 questions, the same for everyone</string>
+    <string name="home_daily_played">You already played today. Come back tomorrow</string>
+    <string name="home_daily_offline">Needs internet to play</string>
+    <string name="daily_loading">Loading today\'s challenge…</string>
+    <string name="daily_submitting">Grading your answers…</string>
+    <string name="daily_error">Could not load the challenge. Check your connection: it needs internet.</string>
+    <string name="daily_submit_error">Could not send your answers. Check your connection and retry.</string>
+    <string name="daily_already_played">You already played today\'s challenge. Come back tomorrow for a new one!</string>
+    <string name="daily_expired">The day changed while you were playing, so this challenge no longer counts. Come back to play today\'s.</string>
+    <string name="daily_done_title">Challenge completed!</string>
+    <string name="daily_position">Today\'s position: #%1$d</string>
+    <string name="daily_see_ranking">See the ranking</string>
+    <string name="daily_exit_title">Leave the challenge?</string>
+    <string name="daily_exit_message">You will lose your progress. Since nothing was sent, you can try again today.</string>
+
+    <!-- Ranking -->
+    <string name="ranking_tab_global">Global</string>
+    <string name="ranking_tab_level">By level</string>
+    <string name="ranking_tab_daily">Daily</string>
+    <string name="ranking_error">Could not load the ranking. Check your connection.</string>
+    <string name="ranking_empty">Nobody is here yet. Be the first!</string>
+    <string name="ranking_my_position">Your position</string>
+    <string name="ranking_position_number">#%1$d</string>
+
+    <!-- Profile details -->
+    <string name="profile_max_title">You have the highest title!</string>
+    <string name="profile_next_title">You need %1$d more points to become %2$s</string>
+    <string name="profile_stat_games">Games</string>
+    <string name="profile_stat_accuracy">Accuracy</string>
+    <string name="profile_stat_combo">Best combo</string>
+    <string name="profile_progress_title">Progress by mode</string>
+    <string name="profile_progress_stars">%1$d/%2$d ★</string>
+    <string name="profile_history_title">Recent games</string>
+    <string name="profile_history_loading">Loading…</string>
+    <string name="profile_history_empty">You have not played any games yet.</string>
+
+    <!-- Language -->
+    <string name="profile_language_title">Language</string>
+    <string name="language_spanish">Español</string>
+    <string name="language_english">English</string>
+</resources>
