@@ -93,6 +93,16 @@ pruebas con el broker simulado (`unittest.mock`) y una prueba de extremo a extre
 **Resultado:** módulo `events` (publisher, consumer, service, controller), 9 pruebas nuevas
 (43 en el backend), logros en el Perfil y pestaña "Actividad" en el Ranking en es/en.
 
+### Fase 7 — Presentación y verificación final
+**Prompt exacto:**
+> Lee docs/PLAN_AGENTE.md (y docs/PROGRESO.md) y ejecuta la FASE 7: guion de diapositivas, guion de demo y verificación de la checklist de rúbrica con evidencia. Registra este prompt en docs/VIBECODING.md.
+
+**Objetivo:** material para exponer (5 diapositivas y demo de 15 min) y comprobar cada punto de la rúbrica con evidencia real.
+
+**Técnicas aplicadas:** verificación contra la realidad en lugar de afirmar (búsquedas en el código, `openapi.json` de producción, estado de la protección de `main`, ejecuciones de Actions, pruebas completas) y guion con plan B para cada paso de la demo.
+
+**Resultado:** `docs/PRESENTACION.md`; la verificación encontró una prueba intermitente y se corrigió.
+
 ## 4. Iteraciones y correcciones
 | Fase | Problema | Cómo se corrigió |
 |---|---|---|
@@ -113,6 +123,8 @@ pruebas con el broker simulado (`unittest.mock`) y una prueba de extremo a extre
 | 6 | Un script de edición falló a medias (un argumento mal escrito) y dejó un archivo vacío | La compilación lo habría detectado; el agente revisó el estado, reescribió el archivo y repitió el resto |
 | 6 | Probar con la cola real escribe en la base de producción | Se usó un usuario `zz_fase6_test` y se borraron sus datos al terminar |
 | 5 | Los workflows no se pueden probar en la PC (corren en GitHub) | Se ejecutaron en local los mismos comandos (`gradlew`, `pytest` con las variables del CI) y se revisan en el PR |
+| 7 | Una prueba del backend falló una vez de 8 corridas: dos puntajes en el mismo milisegundo empataban en el orden del historial | `/scores/me` desempata por `_id`; 4 corridas seguidas en verde |
+| 7 | La rama `main` parecía sin protección (la API clásica devolvió 404) | Se revisaron los *rulesets* de GitHub: `proteger-main` está activo (exige PR, bloquea borrado y force push) |
 
 ## 5. Reflexión
 **Lo que hizo bien la IA:** generar la estructura por capas, las pruebas y la documentación,

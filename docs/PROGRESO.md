@@ -81,6 +81,15 @@ tras el merge, descargar el APK desde Releases. Quedan las Fases 6 (opcional) y 
 
 **Pendiente del usuario:** hacer merge del PR y probar (ver "Qué probar" en el PR). Queda la Fase 7.
 
+## Fase 7 — Presentación y verificación final (rama `feature/fase-7-presentacion`)
+- [x] 1. `docs/PRESENTACION.md`: 5 diapositivas con texto exacto y notas del orador
+- [x] 2. Guion de demo de 15 min con tiempos, preparación previa y plan B
+- [x] 3. Checklist de rúbrica verificada contra el código y la API en producción (con evidencia)
+- [x] 4. README con la URL de Swagger en producción y enlace a la presentación
+- [x] 5. Arreglo de una prueba intermitente (`/scores/me` empataba por milisegundo); 43 + 69 pruebas en verde; Pull Request
+
+**Pendiente del usuario:** hacer merge del PR, ensayar la demo una vez y llevar el celular con la APK.
+
 ## Decisiones tomadas (respetarlas en las fases siguientes)
 - **Combo:** el multiplicador usa los aciertos seguidos *antes* de la pregunta actual:
   aciertos 1–3 → ×1, 4–6 → ×2, 7 en adelante → ×3. El `GameEngine` de la app debe hacer igual.
@@ -135,3 +144,4 @@ tras el merge, descargar el APK desde Releases. Quedan las Fases 6 (opcional) y 
 - **Eventos:** si la publicación a RabbitMQ falla, el evento se procesa en línea; si falla el
   procesamiento, solo se registra en el log (la partida ya estaba guardada).
 - **Tests:** `conftest.py` fuerza `CLOUDAMQP_URL=""` para que las pruebas nunca usen el broker real.
+- **Historial de puntajes:** `/scores/me` ordena por fecha y desempata por `_id` (dos partidas en el mismo milisegundo).
