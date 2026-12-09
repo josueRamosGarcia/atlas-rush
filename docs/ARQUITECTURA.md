@@ -50,6 +50,18 @@ tecnología usa. Dentro de cada funcionalidad hay capas:
   Si no hay internet lo deja en `pending_scores` y lo reintenta en el Splash y al volver la red.
 - Todas las tablas del juego tienen `owner` (usuario), para que dos cuentas no se mezclen en un mismo celular.
 
+### Una partida, paso a paso
+1. `LevelSelectScreen` → `GameScreen` con modo y nivel en la ruta (`game/{mode}/{level}`).
+2. `GameViewModel` lee los países de Room, crea las preguntas y el `GameEngine`, y cuenta el tiempo.
+3. Cada fallo se guarda en `mistakes` (repaso). Al terminar, el resultado pasa a `ResultScreen`.
+4. `ResultViewModel` guarda historial y estrellas en Room y envía `POST /scores` (o lo deja en la cola).
+
+## Atlas (`countries/`)
+- `AtlasScreen` lista los países de Room (sin internet) con buscador y filtro por región (`CountrySearch`).
+- `CountryDetailScreen` muestra los datos guardados y pide a Wikipedia (MediaWiki Action API,
+  `es` o `en` según el idioma) el resumen y una imagen, con la leyenda "Fuente: Wikipedia".
+- Wikipedia e imágenes usan un cliente HTTP aparte, sin token y con el User-Agent que pide Wikimedia.
+
 ## Seguridad
 Contraseñas con bcrypt, sesiones con JWT, índices únicos (usuario y reto diario por día),
 validación de datos y secretos solo en variables de entorno. El reto diario lo califica el servidor.

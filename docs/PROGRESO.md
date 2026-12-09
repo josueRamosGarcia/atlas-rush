@@ -38,12 +38,16 @@ Merge hecho (PR #2).
 - [x] 5. `assembleDebug` y 49 pruebas en verde; Pull Request
 
 ### 3b — Pantallas (rama `feature/fase-3b-pantallas`, sale de la 3a)
-- [ ] 1. ModeSelect y LevelSelect (estrellas y candados)
-- [ ] 2. GameScreen (temporizador, comodines, colores, diálogo de salida)
-- [ ] 3. ResultScreen (envío del puntaje, nuevo récord, países fallados)
-- [ ] 4. ReviewScreen (repaso sin vidas ni tiempo)
-- [ ] 5. Atlas + ficha con Wikipedia y botón "Aprender más"
-- [ ] 6. Conectar tarjetas del Inicio; build + pruebas; Pull Request
+- [x] 1. ModeSelect y LevelSelect (estrellas y candados)
+- [x] 2. GameScreen (temporizador, comodines, colores, diálogo de salida)
+- [x] 3. ResultScreen (envío del puntaje, nuevo récord, países fallados)
+- [x] 4. ReviewScreen (repaso sin vidas ni tiempo)
+- [x] 5. Atlas + ficha con Wikipedia y botón "Aprender más"
+- [x] 6. Conectar tarjetas del Inicio; `assembleDebug` y 59 pruebas en verde; Pull Request
+
+**Pendiente del usuario:** hacer merge primero del PR de la 3a y luego del de la 3b, y probar en el
+celular (se instaló por USB, pero estaba bloqueado y no se pudo revisar la pantalla).
+El Reto diario sigue como "Próximamente" (Fase 4).
 
 ## Decisiones tomadas (respetarlas en las fases siguientes)
 - **Combo:** el multiplicador usa los aciertos seguidos *antes* de la pregunta actual:
@@ -73,3 +77,12 @@ Merge hecho (PR #2).
   se descartan porque el servidor nunca los aceptaría.
 - **Room v2:** las tablas del juego llevan `owner`; al actualizar la app se borran los datos locales
   (`fallbackToDestructiveMigration`) y los países se vuelven a descargar en el Splash.
+- **Wikipedia:** algunos nombres cortos llevan a una página de desambiguación o a la región
+  (Congo, Rep. Dem. del Congo, Palaos/Palau, Georgia en inglés y Micronesia). Se revisaron los 194
+  países en ambos idiomas y esos usan un título especial (`CountryInfoService.SPECIAL_TITLES`).
+- **Imágenes:** Coil usa nuestro cliente OkHttp con User-Agent (Wikimedia puede rechazar imágenes sin él).
+- **Reloj:** se pausa si la app pasa a segundo plano o mientras está abierto el diálogo de salir.
+- **Salir a media partida:** no guarda ni envía el puntaje (pero los errores ya cometidos sí quedan para el repaso).
+- **Repaso:** rondas de hasta 10 errores al azar; fallar en el repaso suma otro error.
+- **Resultado:** pasa de la partida a Resultados en memoria (`LastGameStore`) y se entrega una sola vez,
+  para que el puntaje nunca se envíe dos veces.

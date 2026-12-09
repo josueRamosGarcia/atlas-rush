@@ -5,6 +5,103 @@
     <string name="offline_banner">Modo offline: usando los datos guardados.</string>
     <string name="coming_soon">Próximamente</string>
 
+    <string name="action_back">Regresar</string>
+    <string name="action_home">Inicio</string>
+
+    <!-- Regiones -->
+    <string name="region_all">Todas</string>
+    <string name="region_americas">América</string>
+    <string name="region_europe">Europa</string>
+    <string name="region_asia">Asia</string>
+    <string name="region_africa">África</string>
+    <string name="region_oceania">Oceanía</string>
+    <string name="region_world">Mundo</string>
+
+    <!-- Modos de juego -->
+    <string name="modes_title">Elige un modo</string>
+    <string name="mode_flag_to_country">Bandera → País</string>
+    <string name="mode_flag_to_country_description">Ves una bandera y eliges el país</string>
+    <string name="mode_country_to_capital">País → Capital</string>
+    <string name="mode_country_to_capital_description">Ves un país y eliges su capital</string>
+    <string name="mode_country_to_flag">País → Bandera</string>
+    <string name="mode_country_to_flag_description">Ves un país y eliges su bandera</string>
+    <string name="mode_mixed">Mixto</string>
+    <string name="mode_mixed_description">Cada pregunta es de un tipo al azar</string>
+
+    <!-- Niveles -->
+    <string name="level_number">Nivel %1$d</string>
+    <string name="level_seconds">%1$d s por pregunta</string>
+    <string name="level_locked">Consigue al menos 1 estrella en el nivel anterior</string>
+    <string name="level_stars">%1$d de 3 estrellas</string>
+
+    <!-- Partida -->
+    <string name="game_question_number">%1$d/%2$d</string>
+    <string name="game_lives">Vidas: %1$d</string>
+    <string name="game_points">%1$d pts</string>
+    <string name="game_multiplier">×%1$d</string>
+    <string name="game_streak">Racha: %1$d</string>
+    <string name="game_seconds_left">%1$d s</string>
+    <string name="game_prompt_flag">¿De qué país es esta bandera?</string>
+    <string name="game_prompt_capital">¿Cuál es la capital de %1$s?</string>
+    <string name="game_prompt_country_flag">¿Cuál es la bandera de %1$s?</string>
+    <string name="game_flag_description">Bandera de la pregunta</string>
+    <string name="game_option_description">Opción %1$d</string>
+    <string name="game_correct">¡Correcto!</string>
+    <string name="game_wrong">Incorrecto</string>
+    <string name="game_timeout">¡Se acabó el tiempo!</string>
+    <string name="game_points_earned">+%1$d puntos</string>
+    <string name="lifeline_fifty_fifty">50/50</string>
+    <string name="lifeline_extra_time">+5 s</string>
+    <string name="lifeline_skip">Saltar</string>
+    <string name="game_exit">Salir de la partida</string>
+    <string name="game_exit_title">¿Salir de la partida?</string>
+    <string name="game_exit_message">Perderás el avance de esta partida y no se guardará el puntaje.</string>
+    <string name="game_exit_confirm">Salir</string>
+    <string name="game_exit_cancel">Seguir jugando</string>
+    <string name="game_not_enough_countries">No hay países guardados. Conéctate a internet y vuelve a abrir la app.</string>
+
+    <!-- Resultados -->
+    <string name="result_completed">¡Nivel completado!</string>
+    <string name="result_game_over">Game Over</string>
+    <string name="result_new_record">¡Nuevo récord!</string>
+    <string name="result_points">%1$d puntos</string>
+    <string name="result_correct">Aciertos: %1$d de %2$d</string>
+    <string name="result_best_combo">Mejor combo: %1$d</string>
+    <string name="result_stars">%1$d de 3 estrellas</string>
+    <string name="result_sending">Enviando puntaje…</string>
+    <string name="result_sent">Puntaje guardado en la nube</string>
+    <string name="result_queued">Sin conexión: se enviará cuando tengas internet.</string>
+    <string name="result_rejected">El servidor no aceptó el puntaje.</string>
+    <string name="result_missed_title">Países que fallaste</string>
+    <string name="result_learn_more">Aprender más</string>
+    <string name="result_retry">Reintentar</string>
+    <string name="result_next_level">Siguiente nivel</string>
+    <string name="result_unavailable">No hay resultados que mostrar.</string>
+
+    <!-- Repaso -->
+    <string name="review_title">Repasar errores</string>
+    <string name="review_empty">¡No tienes errores pendientes! Juega la campaña y aquí aparecerán las preguntas que falles.</string>
+    <string name="review_rule">Sin vidas ni tiempo. Una pregunta sale de la lista tras 2 aciertos seguidos.</string>
+    <string name="review_finished">Repaso terminado</string>
+    <string name="review_score">Acertaste %1$d de %2$d</string>
+    <string name="review_again">Repasar otra vez</string>
+
+    <!-- Atlas -->
+    <string name="atlas_search">Buscar país o capital</string>
+    <string name="atlas_empty">No se encontraron países.</string>
+    <string name="country_capital">Capital</string>
+    <string name="country_region">Región</string>
+    <string name="country_subregion">Subregión</string>
+    <string name="country_area">Área</string>
+    <string name="country_area_value">%1$s km²</string>
+    <string name="country_flag_description">Bandera de %1$s</string>
+    <string name="country_wikipedia_title">Sobre este país</string>
+    <string name="country_wikipedia_source">Fuente: Wikipedia</string>
+    <string name="country_wikipedia_image">Imagen de Wikipedia sobre %1$s</string>
+    <string name="country_wikipedia_missing">Wikipedia no tiene un resumen de este país por ahora.</string>
+    <string name="country_wikipedia_offline">Conéctate a internet para leer sobre este país en Wikipedia.</string>
+    <string name="country_not_found">No se encontró el país.</string>
+
     <!-- Login y registro -->
     <string name="login_title">Inicia sesión</string>
     <string name="login_submit">Entrar</string>

@@ -13,3 +13,7 @@ val AmberContainer = Color(0xFFFFECB3)
 val AmberDeep = Color(0xFF3E2A00)
 val MapPaper = Color(0xFFF8FAFF)
 val NightSea = Color(0xFF101418)
+
+// Respuestas del juego.
+val CorrectGreen = Color(0xFF2E7D32)
+val WrongRed = Color(0xFFC62828)
