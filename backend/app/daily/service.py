@@ -10,6 +10,7 @@ from pymongo.errors import DuplicateKeyError
 from app.countries.repository import CountryRepository
 from app.daily.entity import DailyChallenge, DailyQuestion, DailySubmitRequest, DailySubmitResponse
 from app.daily.repository import DailyRepository
+from app.events.publisher import publish
 from app.players.repository import PlayerRepository
 from app.ranking.service import RankingService
 from app.scores.entity import QuestionType
@@ -78,6 +79,7 @@ class DailyService:
         self.countries = CountryRepository(db)
         self.players = PlayerRepository(db)
         self.ranking = RankingService(db)
+        self.db = db
 
     def challenge(self, player: dict) -> DailyChallenge:
         date = today_utc()
@@ -117,5 +119,16 @@ class DailyService:
         except DuplicateKeyError:
             raise HTTPException(409, "Ya jugaste el reto de hoy")
 
-        self.players.add_game(player["_id"], points, correct, QUESTIONS, best_combo)
+        updated = self.players.add_game(player["_id"], points, correct, QUESTIONS, best_combo)
+        publish(
+            self.db,
+            {
+                "type": "daily.submitted",
+                "player_id": player_id,
+                "username": player["username"],
+                "correct": correct,
+                "points": points,
+                "total_points": updated["total_points"],
+            },
+        )
         return DailySubmitResponse(correct=correct, points=points, position=self.ranking.daily_position(result))

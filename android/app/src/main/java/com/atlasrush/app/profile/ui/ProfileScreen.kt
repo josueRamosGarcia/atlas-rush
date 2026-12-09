@@ -28,6 +28,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.core.os.LocaleListCompat
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.atlasrush.app.R
@@ -39,6 +41,7 @@ import com.atlasrush.app.game.ui.StarsRow
 import com.atlasrush.app.game.ui.label
 import com.atlasrush.app.profile.controller.ProfileUiState
 import com.atlasrush.app.profile.controller.ProfileViewModel
+import com.atlasrush.app.profile.entity.AchievementType
 import com.atlasrush.app.profile.entity.HistoryItem
 import kotlin.math.roundToInt
 
@@ -48,6 +51,9 @@ fun ProfileScreen(
     viewModel: ProfileViewModel = viewModel(factory = ProfileViewModel.Factory),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+
+    // Cada vez que vuelves a esta pestaña se actualizan perfil, historial y logros.
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { viewModel.refresh() }
 
     Column(
         modifier = modifier
@@ -60,6 +66,7 @@ fun ProfileScreen(
         Header(state)
         Stats(state)
         Progress(state)
+        Achievements(state)
         History(state)
         LanguageSelector()
         OutlinedButton(onClick = viewModel::logout, modifier = Modifier.fillMaxWidth()) {
@@ -168,6 +175,35 @@ private fun LanguageSelector() {
                         },
                         label = { Text(stringResource(label)) },
                     )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun Achievements(state: ProfileUiState) {
+    Card(modifier = Modifier.fillMaxWidth()) {
+        Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            val unlocked = state.achievements
+            Text(
+                stringResource(R.string.profile_achievements_title) +
+                    if (unlocked != null) " (${unlocked.size}/${AchievementType.entries.size})" else "",
+                style = MaterialTheme.typography.titleMedium,
+            )
+            if (unlocked == null) Text(stringResource(R.string.profile_achievements_offline))
+            AchievementType.entries.forEach { type ->
+                val done = unlocked?.contains(type.code) == true
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Text(if (done) "🏆" else "🔒", style = MaterialTheme.typography.titleLarge)
+                    Column(Modifier.weight(1f)) {
+                        Text(
+                            stringResource(type.title),
+                            fontWeight = if (done) FontWeight.Bold else FontWeight.Normal,
+                            color = if (done) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                        Text(stringResource(type.description), style = MaterialTheme.typography.bodySmall)
+                    }
                 }
             }
         }

@@ -26,7 +26,25 @@ tecnología usa. Dentro de cada funcionalidad hay capas:
 3. `scores/entity.py` valida los datos.
 4. `scores/service.py` calcula las estrellas.
 5. `scores/repository.py` guarda la partida y `players/repository.py` actualiza los totales.
-6. Se responde con las estrellas, el total de puntos y el título.
+6. `scores/service.py` publica el evento `score.submitted` (ver "Eventos") y se responde con las
+   estrellas, el total de puntos y el título.
+
+## Eventos con RabbitMQ (`backend/app/events/`)
+```
+POST /scores ─┐                                         ┌─▶ logros (colección achievements)
+POST /daily/submit ─▶ publisher ─▶ cola `atlas.events` ─▶ consumer ─▶ service ─┤
+              (CloudAMQP, durable)   (hilo de la API)                           └─▶ actividad (colección activity)
+```
+- **publisher**: al guardar un puntaje o enviar el reto diario manda un JSON `score.submitted` /
+  `daily.submitted` a la cola durable `atlas.events` (mensaje persistente).
+- **consumer**: hilo en segundo plano que arranca con la API, lee la cola con *ack* manual (confirma
+  solo después de procesar) y se reconecta solo cada 5 s si se cae la conexión.
+- **service**: otorga logros de forma idempotente (índice único `(player_id, code)`, así un evento
+  repetido no duplica nada) y escribe mensajes como "ana_23 consiguió 3★ en Europa".
+- **Sin `CLOUDAMQP_URL`** (o si el broker falla al publicar) el evento se procesa en línea, sin cola,
+  para que la partida nunca se pierda. Al arrancar, el log dice qué modo está activo.
+- Endpoints: `GET /players/me/achievements` y `GET /events/activity` (tag "Eventos" en Swagger).
+- En la app: logros en el Perfil y pestaña "Actividad" en el Ranking.
 
 ## La app por dentro
 - `core/` es lo compartido: `di/AppContainer` (crea todo una sola vez, sin Hilt), `network/`,

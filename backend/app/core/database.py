@@ -26,3 +26,5 @@ def ensure_indexes(db: Database) -> None:
     db.scores.create_index([("mode", ASCENDING), ("level", ASCENDING), ("points", DESCENDING)])
     db.daily_results.create_index([("player_id", ASCENDING), ("date", ASCENDING)], unique=True)
     db.daily_results.create_index([("date", ASCENDING), ("points", DESCENDING)])
+    db.achievements.create_index([("player_id", ASCENDING), ("code", ASCENDING)], unique=True)
+    db.activity.create_index([("created_at", DESCENDING)])
