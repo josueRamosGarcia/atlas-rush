@@ -34,6 +34,20 @@ la API), verificación en cada paso (compilar con Gradle) y commits pequeños.
 **Resultado:** app en Kotlin + Compose con Screaming Architecture, Retrofit, Room y DataStore;
 compila y pasan 11 pruebas unitarias. Falta la prueba manual en un dispositivo.
 
+### Fase 3 — Juego completo (3a motor · 3b pantallas)
+**Prompt exacto:**
+> Lee docs/PLAN_AGENTE.md (y docs/PROGRESO.md) y ejecuta la FASE 3. Si es muy grande, divídela en dos PRs (3a y 3b) como permite el plan. Implementa las reglas del juego exactamente como en la sección 1.4, con tests unitarios del motor. Registra este prompt en docs/VIBECODING.md y al terminar dime qué probar.
+
+**Objetivo:** el juego completo: motor con las reglas exactas, pantallas, repaso de errores,
+cola offline de puntajes y Atlas con Wikipedia.
+
+**Técnicas aplicadas:** referencia a una sección concreta como especificación (§1.4), permiso
+explícito para dividir el trabajo en dos PR, exigencia de pruebas unitarias del motor y reglas
+compartidas con el backend (la app calcula puntos y estrellas igual que `scores/service.py`).
+
+**Resultado (3a):** motor puro en Kotlin (`GameEngine`, `QuestionGenerator`, `ScoreCalculator`,
+`MistakeRules`) con 38 pruebas nuevas (49 en total, todas en verde) y repositorios con Room.
+
 ## 4. Iteraciones y correcciones
 | Fase | Problema | Cómo se corrigió |
 |---|---|---|
@@ -43,6 +57,8 @@ compila y pasan 11 pruebas unitarias. Falta la prueba manual en un dispositivo.
 | 1 | El plan no precisaba si el combo cuenta la pregunta actual | El agente eligió una interpretación y la anotó en `PROGRESO.md` |
 | 2 | Un reemplazo automático dejó mal un `import` en `MainActivity` | La compilación lo detectó y el agente lo corrigió antes del commit |
 | 2 | La API gratuita tardó 37 s en despertar | Tiempos de espera de 60 s y aviso "Despertando servidor…" |
+| 3a | Las tablas locales no sabían de qué usuario eran (pendiente de la Fase 2) | Columna `owner` en errores, progreso, historial y puntajes pendientes |
+| 3a | El plan no decía si "Saltar" corta la racha ni cómo se combina +5 s con el máximo de 750 | El agente decidió (no la corta; los segundos se limitan al tiempo del nivel), lo probó y lo anotó en `PROGRESO.md` |
 
 ## 5. Reflexión
 **Lo que hizo bien la IA:** generar la estructura por capas, las pruebas y la documentación,

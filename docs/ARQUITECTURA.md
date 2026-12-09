@@ -39,6 +39,17 @@ tecnología usa. Dentro de cada funcionalidad hay capas:
 3. Cada petición lleva el token (`AuthInterceptor`). Si la API responde 401, se borra la
    sesión y la app regresa a Login.
 
+## El juego (`game/`)
+- `service/` es Kotlin puro (sin Android) y tiene pruebas unitarias:
+  - `QuestionGenerator`: arma 10 preguntas (+1 de reserva para "Saltar") desde los países de Room.
+  - `GameEngine`: máquina de estados de la partida (vidas, racha, puntos, comodines, fin).
+  - `ScoreCalculator`: puntos, multiplicador, estrellas y desbloqueo; **las mismas reglas que el servidor**.
+  - `MistakeRules`: cuándo entra y sale una pregunta del repaso.
+- El reloj vive en el ViewModel (Fase 3b); el motor solo recibe "respondió con X segundos" o "se acabó el tiempo".
+- `repository/GameRepository`: guarda el historial y las estrellas en Room y envía el puntaje.
+  Si no hay internet lo deja en `pending_scores` y lo reintenta en el Splash y al volver la red.
+- Todas las tablas del juego tienen `owner` (usuario), para que dos cuentas no se mezclen en un mismo celular.
+
 ## Seguridad
 Contraseñas con bcrypt, sesiones con JWT, índices únicos (usuario y reto diario por día),
 validación de datos y secretos solo en variables de entorno. El reto diario lo califica el servidor.
