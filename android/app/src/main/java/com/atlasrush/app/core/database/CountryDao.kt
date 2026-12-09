@@ -15,6 +15,15 @@ interface CountryDao {
     @Query("SELECT COUNT(*) FROM countries")
     suspend fun count(): Int
 
+    @Query("SELECT * FROM countries")
+    suspend fun all(): List<CountryEntity>
+
+    @Query("SELECT * FROM countries ORDER BY nameEs")
+    fun observeAll(): Flow<List<CountryEntity>>
+
+    @Query("SELECT * FROM countries WHERE code = :code")
+    suspend fun find(code: String): CountryEntity?
+
     @Upsert
     suspend fun upsertAll(countries: List<CountryEntity>)
 

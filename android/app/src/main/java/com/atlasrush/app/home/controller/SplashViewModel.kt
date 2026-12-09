@@ -13,6 +13,7 @@ import com.atlasrush.app.core.network.ApiService
 import com.atlasrush.app.core.network.safeApiCall
 import com.atlasrush.app.core.session.SessionStore
 import com.atlasrush.app.countries.repository.CountryRepository
+import com.atlasrush.app.game.repository.GameRepository
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -28,6 +29,7 @@ class SplashViewModel(
     private val api: ApiService,
     private val sessionStore: SessionStore,
     private val countryRepository: CountryRepository,
+    private val gameRepository: GameRepository,
     private val networkMonitor: NetworkMonitor,
 ) : ViewModel() {
     private val _state = MutableStateFlow(SplashUiState())
@@ -42,7 +44,6 @@ class SplashViewModel(
         viewModelScope.launch {
             // Sin internet no tiene caso esperar al servidor.
             if (networkMonitor.isOnlineNow()) refreshFromServer()
-            // Los puntajes pendientes se enviarán aquí cuando exista el juego (Fase 3).
             val destination = StartupDecider.decide(
                 hasSession = sessionStore.currentToken() != null,
                 cachedCountries = countryRepository.count(),
@@ -56,7 +57,14 @@ class SplashViewModel(
             delay(SLOW_AFTER_MS)
             _state.update { it.copy(wakingServer = true) }
         }
-        if (safeApiCall { api.health() } is ApiResult.Success) countryRepository.sync()
+        if (safeApiCall { api.health() } is ApiResult.Success) {
+            countryRepository.sync()
+            // Solo hay algo que enviar si ya había sesión (las peticiones llevan el token).
+            if (sessionStore.currentToken() != null) {
+                gameRepository.syncPending()
+                gameRepository.syncProgress()
+            }
+        }
         slowNotice.cancel()
     }
 
@@ -69,6 +77,7 @@ class SplashViewModel(
                     appContainer.api,
                     appContainer.sessionStore,
                     appContainer.countryRepository,
+                    appContainer.gameRepository,
                     appContainer.networkMonitor,
                 )
             }
