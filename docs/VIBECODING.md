@@ -65,6 +65,20 @@ decisiones anteriores (combo, puerto, cola offline), reutilización de component
 **Resultado:** pantallas de reto, ranking y perfil conectadas a la API existente (el backend no
 necesitó cambios); 9 pruebas nuevas (68 en total) y 34 del backend en verde.
 
+### Fase 5 — Multilenguaje, CI/CD y documentación
+**Prompt exacto:**
+> Lee docs/PLAN_AGENTE.md (y docs/PROGRESO.md) y ejecuta la FASE 5 (multilenguaje es/en con selector, workflows de GitHub Actions ci.yml y release.yml, pulido y documentación final). Registra este prompt en docs/VIBECODING.md y al terminar dime qué probar.
+
+**Objetivo:** app en español e inglés con selector, integración y entrega continuas con GitHub
+Actions, ícono propio y documentación final.
+
+**Técnicas aplicadas:** prompt que enumera los entregables de la fase, textos externalizados desde
+la Fase 2 (la traducción fue solo agregar un archivo), prueba automática de paridad de claves
+es/en y automatización de la entrega (APK en Releases).
+
+**Resultado:** `values-en`, selector en el Perfil, `ci.yml` y `release.yml`, ícono de globo con rayo;
+69 pruebas de la app y 34 del backend en verde.
+
 ## 4. Iteraciones y correcciones
 | Fase | Problema | Cómo se corrigió |
 |---|---|---|
@@ -80,6 +94,8 @@ necesitó cambios); 9 pruebas nuevas (68 en total) y 34 del backend en verde.
 | 3b | El celular conectado estaba bloqueado: no se pudo ver la app | Se instaló y se revisó el registro (sin errores); la prueba visual queda para el humano |
 | 3a | El plan no decía si "Saltar" corta la racha ni cómo se combina +5 s con el máximo de 750 | El agente decidió (no la corta; los segundos se limitan al tiempo del nivel), lo probó y lo anotó en `PROGRESO.md` |
 | 4 | El plan pide "historial con API y respaldo en Room" pero el perfil completo solo existe en la API | Se guarda la última copia del perfil en DataStore y el historial local sale de Room |
+| 5 | El ícono seguía siendo el robot de Android | Se dibujó un globo con rayo como vector adaptable y se borraron los `.webp` |
+| 5 | Los workflows no se pueden probar en la PC (corren en GitHub) | Se ejecutaron en local los mismos comandos (`gradlew`, `pytest` con las variables del CI) y se revisan en el PR |
 
 ## 5. Reflexión
 **Lo que hizo bien la IA:** generar la estructura por capas, las pruebas y la documentación,
