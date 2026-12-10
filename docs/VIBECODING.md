@@ -103,6 +103,18 @@ pruebas con el broker simulado (`unittest.mock`) y una prueba de extremo a extre
 
 **Resultado:** `docs/PRESENTACION.md`; la verificación encontró una prueba intermitente y se corrigió.
 
+### Extra — Revisión del mapa de un compañero y arreglo
+**Prompt exacto:**
+> un compañero hizo un merge, lo puedes comprobar
+>
+> arregla todo, ademas me habia comentado que El mapa no carga en la página de información de atlas. (+ lista de causas probables que escribió el compañero)
+
+**Objetivo:** revisar el PR #10 (mapa con Leaflet) ya fusionado y corregir que el mapa no cargaba.
+
+**Técnicas aplicadas:** revisar el diff y el CI antes de opinar; comparar las causas que propuso el compañero con el código real (hablaba de un iframe que ya no existía); separar el mapa en su propio archivo; avisar a la app de carga/error con un puente JavaScript.
+
+**Resultado:** mapa servido por https con `WebViewAssetLoader`, estados de carga y error con "Reintentar", plan B de mosaicos corregido y archivos personales de `.idea` fuera del repo.
+
 ## 4. Iteraciones y correcciones
 | Fase | Problema | Cómo se corrigió |
 |---|---|---|
@@ -125,6 +137,8 @@ pruebas con el broker simulado (`unittest.mock`) y una prueba de extremo a extre
 | 5 | Los workflows no se pueden probar en la PC (corren en GitHub) | Se ejecutaron en local los mismos comandos (`gradlew`, `pytest` con las variables del CI) y se revisan en el PR |
 | 7 | Una prueba del backend falló una vez de 8 corridas: dos puntajes en el mismo milisegundo empataban en el orden del historial | `/scores/me` desempata por `_id`; 4 corridas seguidas en verde |
 | 7 | La rama `main` parecía sin protección (la API clásica devolvió 404) | Se revisaron los *rulesets* de GitHub: `proteger-main` está activo (exige PR, bloquea borrado y force push) |
+| Extra | Las causas que anotó el compañero hablaban de un iframe, pero el código fusionado ya usaba Leaflet | Se revisaron sobre el código real: aplicaban el origen `file://` (sin Referer), la falta de manejo de errores y el plan B que apilaba capas |
+| Extra | En esta PC no hay emulador ni `adb` | Se compiló y probó en local; la prueba visual del mapa queda para el humano |
 
 ## 5. Reflexión
 **Lo que hizo bien la IA:** generar la estructura por capas, las pruebas y la documentación,
