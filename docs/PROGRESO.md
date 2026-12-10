@@ -90,6 +90,23 @@ tras el merge, descargar el APK desde Releases. Quedan las Fases 6 (opcional) y 
 
 **Pendiente del usuario:** hacer merge del PR, ensayar la demo una vez y llevar el celular con la APK.
 
+## Extra — Mapa del país en el Atlas (PR #10 de Eduardo + arreglo en `feature/fix-mapa-atlas`)
+- [x] 1. Revisión del merge del PR #10 (mapa con Leaflet en la ficha del país): compila y pasa CI
+- [x] 2. Arreglo "el mapa no carga": la página ya no se abre desde `file://`, sino por https con
+      `WebViewAssetLoader` (los servidores de mapas reciben origen y Referer válidos); sin contenido mixto ni acceso a archivos
+- [x] 3. Indicador de carga y mensaje de error con "Reintentar" (usa `country_map_error`); espera máxima 15 s
+- [x] 4. Mosaicos solo de OpenStreetMap: CARTO ahora exige API key (mostraba "apikey required"); modo oscuro con filtro CSS
+- [x] 5. Código del mapa movido a `countries/ui/CountryMap.kt` y HTML a `assets/leaflet/map.html`; prueba de coordenadas
+- [x] 7. El mapa salía como un cuadro oscuro: el WebView medía 0 px de alto por `WRAP_CONTENT`; ahora usa `MATCH_PARENT`
+- [x] 8. Mapa con MapLibre + OpenFreeMap (vectorial, sin API key): los nombres salen en el idioma de la app (`name:es` / `name:en`)
+- [x] 9. Capitales en español: campo `capital_es` en backend (194, de Wikidata + 6 a mano) y en la app (`displayCapital`), migración de Room 2 → 3 sin borrar datos
+- [x] 10. El backend sincroniza la semilla en cada arranque (antes solo si la colección estaba vacía)
+- [x] 11. Subregiones traducidas en la app (24, con `subregionLabel` y recursos es/en; no cambia el backend)
+- [x] 6. Se dejan de subir `.idea/deploymentTargetSelector.xml` y `.idea/deviceManager.xml` (configuración personal)
+
+**Verificado en el celular del usuario:** mapa en español (Portugal, México), migración sin perder sesión ni errores guardados.
+**Pendiente del usuario:** hacer merge del PR. Render despliega solo; al arrancar, el backend agrega `capital_es` a MongoDB y la app la descarga en el siguiente inicio con internet.
+
 ## Decisiones tomadas (respetarlas en las fases siguientes)
 - **Combo:** el multiplicador usa los aciertos seguidos *antes* de la pregunta actual:
   aciertos 1–3 → ×1, 4–6 → ×2, 7 en adelante → ×3. El `GameEngine` de la app debe hacer igual.
@@ -145,3 +162,7 @@ tras el merge, descargar el APK desde Releases. Quedan las Fases 6 (opcional) y 
   procesamiento, solo se registra en el log (la partida ya estaba guardada).
 - **Tests:** `conftest.py` fuerza `CLOUDAMQP_URL=""` para que las pruebas nunca usen el broker real.
 - **Historial de puntajes:** `/scores/me` ordena por fecha y desempata por `_id` (dos partidas en el mismo milisegundo).
+- **Mapa:** MapLibre GL 5 + estilos de OpenFreeMap (`positron` / `dark`), servido desde `https://appassets.androidplatform.net/assets/map/` (nunca `file://`). Los textos usan `name:<idioma>` → `name_en` → `name`.
+- **Capitales:** `capital` (inglés) y `capital_es`; la app muestra `displayCapital(idioma)` y si falta la traducción usa la de inglés.
+- **Subregiones:** el backend las manda en inglés y la app las traduce con `subregionLabel()`; si llega una desconocida, se muestra tal cual.
+- **Room:** a partir de la v3, los cambios de tablas llevan `Migration` (la migración destructiva borraría historial y puntajes pendientes).

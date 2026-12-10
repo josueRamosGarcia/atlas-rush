@@ -20,6 +20,7 @@ class Country(BaseModel):
                     "name_en": "Mexico",
                     "name_es": "México",
                     "capital": "Mexico City",
+                    "capital_es": "Ciudad de México",
                     "region": "Americas",
                     "subregion": "North America",
                     "lat": 23.0,
@@ -35,6 +36,7 @@ class Country(BaseModel):
     name_en: str
     name_es: str
     capital: str
+    capital_es: str
     region: Region
     subregion: str
     lat: float

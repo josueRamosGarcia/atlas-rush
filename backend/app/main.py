@@ -55,7 +55,7 @@ async def lifespan(app: FastAPI):
     get_settings()  # falla pronto si falta una variable de entorno
     db = app.dependency_overrides.get(get_db, get_db)()
     ensure_indexes(db)
-    CountryService(db).seed_if_empty()
+    CountryService(db).sync_seed()
     consumer = None
     if broker_enabled():
         logging.getLogger(__name__).info("Eventos: modo RabbitMQ (CloudAMQP) con consumidor en segundo plano")

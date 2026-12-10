@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<!--
+  Mapa de un país con MapLibre GL y los mapas vectoriales gratuitos de OpenFreeMap (sin API key).
+  La app lo abre desde
+  https://appassets.androidplatform.net/assets/map/map.html?lat=..&lng=..&dark=0|1&lang=es|en&title=..&subtitle=..
+  y escucha el resultado con el puente "AtlasMap" (onLoaded / onFailed).
+  Los mapas vectoriales guardan el nombre de cada lugar en varios idiomas: aquí se elige el de la app.
+-->
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <link rel="stylesheet" href="maplibre-gl.css" />
+    <style>
+        html, body, #map { width: 100%; height: 100%; margin: 0; padding: 0; overflow: hidden; }
+        body.light { background: #f2f4f8; }
+        body.dark { background: #1c1c1e; }
+        .custom-pin {
+            width: 14px; height: 14px;
+            background: #ff3b30; border: 3px solid #ffffff; border-radius: 50%;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+        }
+        .maplibregl-popup-content { font-family: sans-serif; font-size: 13px; padding: 8px 12px; }
+        body.dark .maplibregl-popup-content { background: #2c2c2e; color: #ffffff; }
+        body.dark .maplibregl-popup-tip { border-top-color: #2c2c2e; }
+        body.dark .maplibregl-ctrl-group, body.dark .maplibregl-ctrl-attrib { background: #2c2c2e; color: #d1d1d6; }
+        body.dark .maplibregl-ctrl-attrib a { color: #d1d1d6; }
+        body.dark .maplibregl-ctrl button .maplibregl-ctrl-icon { filter: invert(1); }
+    </style>
+</head>
+<body>
+<div id="map"></div>
+<script src="maplibre-gl.js"></script>
+<script>
+    (function () {
+        var bridge = window.AtlasMap;
+        var finished = false;
+
+        function loaded() {
+            if (finished) return;
+            finished = true;
+            if (bridge) bridge.onLoaded();
+        }
+
+        function failed(reason) {
+            if (finished) return;
+            finished = true;
+            if (bridge) bridge.onFailed(String(reason));
+        }
+
+        var params = new URLSearchParams(window.location.search);
+        var lat = parseFloat(params.get('lat'));
+        var lng = parseFloat(params.get('lng'));
+        var dark = params.get('dark') === '1';
+        var lang = params.get('lang') === 'en' ? 'en' : 'es';
+        document.body.className = dark ? 'dark' : 'light';
+
+        if (typeof maplibregl === 'undefined') { failed('maplibre-missing'); return; }
+        if (isNaN(lat) || isNaN(lng)) { failed('bad-coordinates'); return; }
+
+        // Si en 15 s el mapa no termina de cargar, se considera que no hay conexión.
+        setTimeout(function () { failed('timeout'); }, 15000);
+
+        // Nombre en el idioma de la app; si un lugar no lo tiene, inglés; si tampoco, el nombre local.
+        var localizedName = ['coalesce', ['get', 'name:' + lang], ['get', 'name_en'], ['get', 'name']];
+
+        function localize(style) {
+            style.layers.forEach(function (layer) {
+                if (layer.layout && layer.layout['text-field']) {
+                    layer.layout['text-field'] = localizedName;
+                }
+            });
+            return style;
+        }
+
+        var styleUrl = 'https://tiles.openfreemap.org/styles/' + (dark ? 'dark' : 'positron');
+
+        fetch(styleUrl)
+            .then(function (response) {
+                if (!response.ok) throw new Error('style ' + response.status);
+                return response.json();
+            })
+            .then(function (style) {
+                // Si el teléfono no tiene WebGL, esto lanza un error y se muestra el mensaje de la app.
+                var map = new maplibregl.Map({
+                    container: 'map',
+                    style: localize(style),
+                    center: [lng, lat],
+                    zoom: 3,
+                    attributionControl: { compact: true },
+                    dragRotate: false,
+                    pitchWithRotate: false,
+                    touchPitch: false
+                });
+                map.touchZoomRotate.disableRotation();
+                map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-left');
+
+                map.on('load', function () {
+                    // Los créditos empiezan cerrados (se abren con el botón ⓘ) para no tapar el mapa.
+                    document.querySelectorAll('.maplibregl-ctrl-attrib').forEach(function (element) {
+                        element.classList.remove('maplibregl-compact-show');
+                        element.removeAttribute('open');
+                    });
+                    loaded();
+                });
+                map.on('error', function (event) {
+                    // Un mosaico suelto que falla no importa; solo cuenta si aún no se vio el mapa.
+                    if (!finished && event && event.error && /Failed to fetch|NetworkError/i.test(String(event.error.message))) {
+                        failed('network');
+                    }
+                });
+
+                // Textos con textContent: el nombre del país no se interpreta como HTML.
+                var popupContent = document.createElement('div');
+                var title = document.createElement('b');
+                title.textContent = params.get('title') || '';
+                popupContent.appendChild(title);
+                var subtitle = params.get('subtitle');
+                if (subtitle) {
+                    popupContent.appendChild(document.createElement('br'));
+                    popupContent.appendChild(document.createTextNode(subtitle));
+                }
+
+                var pin = document.createElement('div');
+                pin.className = 'custom-pin';
+                var popup = new maplibregl.Popup({ offset: 14, closeOnClick: false }).setDOMContent(popupContent);
+                new maplibregl.Marker({ element: pin }).setLngLat([lng, lat]).setPopup(popup).addTo(map);
+                popup.setLngLat([lng, lat]).addTo(map);
+            })
+            .catch(function (error) {
+                failed(error && error.message ? error.message : 'error');
+            });
+    })();
+</script>
+</body>
+</html>

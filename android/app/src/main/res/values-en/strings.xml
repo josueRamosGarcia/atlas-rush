@@ -16,6 +16,30 @@
     <string name="region_africa">Africa</string>
     <string name="region_oceania">Oceania</string>
     <string name="region_world">World</string>
+    <string name="subregion_australia_nz">Australia and New Zealand</string>
+    <string name="subregion_caribbean">Caribbean</string>
+    <string name="subregion_central_america">Central America</string>
+    <string name="subregion_central_asia">Central Asia</string>
+    <string name="subregion_central_europe">Central Europe</string>
+    <string name="subregion_eastern_africa">Eastern Africa</string>
+    <string name="subregion_eastern_asia">Eastern Asia</string>
+    <string name="subregion_eastern_europe">Eastern Europe</string>
+    <string name="subregion_melanesia">Melanesia</string>
+    <string name="subregion_micronesia">Micronesia</string>
+    <string name="subregion_middle_africa">Middle Africa</string>
+    <string name="subregion_north_america">North America</string>
+    <string name="subregion_northern_africa">Northern Africa</string>
+    <string name="subregion_northern_europe">Northern Europe</string>
+    <string name="subregion_polynesia">Polynesia</string>
+    <string name="subregion_south_america">South America</string>
+    <string name="subregion_south_eastern_asia">South-Eastern Asia</string>
+    <string name="subregion_southeast_europe">Southeast Europe</string>
+    <string name="subregion_southern_africa">Southern Africa</string>
+    <string name="subregion_southern_asia">Southern Asia</string>
+    <string name="subregion_southern_europe">Southern Europe</string>
+    <string name="subregion_western_africa">Western Africa</string>
+    <string name="subregion_western_asia">Western Asia</string>
+    <string name="subregion_western_europe">Western Europe</string>
 
     <!-- Game modes -->
     <string name="modes_title">Choose a mode</string>
