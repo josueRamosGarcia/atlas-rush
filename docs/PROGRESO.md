@@ -97,6 +97,7 @@ tras el merge, descargar el APK desde Releases. Quedan las Fases 6 (opcional) y 
 - [x] 3. Indicador de carga y mensaje de error con "Reintentar" (usa `country_map_error`); espera máxima 15 s
 - [x] 4. El plan B de mosaicos cambia una sola vez de CARTO a OpenStreetMap (antes agregaba una capa por cada error)
 - [x] 5. Código del mapa movido a `countries/ui/CountryMap.kt` y HTML a `assets/leaflet/map.html`; prueba de coordenadas
+- [x] 7. El mapa salía como un cuadro oscuro: el WebView medía 0 px de alto por `WRAP_CONTENT`; ahora usa `MATCH_PARENT`
 - [x] 6. Se dejan de subir `.idea/deploymentTargetSelector.xml` y `.idea/deviceManager.xml` (configuración personal)
 
 **Pendiente del usuario:** probar el mapa en un celular o emulador (en esta PC no hay emulador) y hacer merge del PR.

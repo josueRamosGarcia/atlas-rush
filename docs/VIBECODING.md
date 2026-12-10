@@ -139,6 +139,7 @@ pruebas con el broker simulado (`unittest.mock`) y una prueba de extremo a extre
 | 7 | La rama `main` parecía sin protección (la API clásica devolvió 404) | Se revisaron los *rulesets* de GitHub: `proteger-main` está activo (exige PR, bloquea borrado y force push) |
 | Extra | Las causas que anotó el compañero hablaban de un iframe, pero el código fusionado ya usaba Leaflet | Se revisaron sobre el código real: aplicaban el origen `file://` (sin Referer), la falta de manejo de errores y el plan B que apilaba capas |
 | Extra | En esta PC no hay emulador ni `adb` | Se compiló y probó en local; la prueba visual del mapa queda para el humano |
+| Extra | Tras el primer arreglo el mapa seguía como un cuadro oscuro | Con la depuración remota del WebView en el celular se vio que el `div` del mapa medía 0 px: `AndroidView` crea el WebView con `WRAP_CONTENT`. Se cambió a `MATCH_PARENT` |
 
 ## 5. Reflexión
 **Lo que hizo bien la IA:** generar la estructura por capas, las pruebas y la documentación,

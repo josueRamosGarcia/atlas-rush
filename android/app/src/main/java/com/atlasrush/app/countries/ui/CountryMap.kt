@@ -6,6 +6,7 @@ import android.content.Intent
 import android.graphics.Color
 import android.net.Uri
 import android.view.MotionEvent
+import android.view.ViewGroup
 import android.webkit.JavascriptInterface
 import android.webkit.WebResourceError
 import android.webkit.WebResourceRequest
@@ -147,6 +148,9 @@ private fun createMapWebView(context: android.content.Context, onStatus: (MapSta
         .build()
 
     return WebView(context).apply {
+        // AndroidView crea la vista con WRAP_CONTENT; así el WebView dice que la página mide 0 px de alto
+        // y el mapa (height: 100%) queda invisible. Con MATCH_PARENT ocupa los 240 dp del contenedor.
+        layoutParams = ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
         setBackgroundColor(Color.TRANSPARENT)
         settings.javaScriptEnabled = true
         settings.allowFileAccess = false
