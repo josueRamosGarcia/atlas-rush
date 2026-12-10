@@ -1,5 +1,8 @@
 """Genera app/countries/data/countries.json a partir del dataset mledoze/countries.
 
+Las capitales en español salen de scripts/capitals_es.json (etiquetas de Wikidata
+revisadas a mano), porque el dataset solo las trae en inglés.
+
 Uso (desde backend/):  python scripts/build_countries_seed.py
 """
 
@@ -8,6 +11,7 @@ import urllib.request
 from pathlib import Path
 
 SOURCE_URL = "https://raw.githubusercontent.com/mledoze/countries/master/countries.json"
+CAPITALS_ES = json.loads((Path(__file__).resolve().parent / "capitals_es.json").read_text(encoding="utf-8"))
 OUTPUT = Path(__file__).resolve().parent.parent / "app" / "countries" / "data" / "countries.json"
 
 
@@ -22,6 +26,7 @@ def to_country(raw: dict) -> dict | None:
         "name_en": raw["name"]["common"],
         "name_es": raw["translations"]["spa"]["common"],
         "capital": capitals[0],
+        "capital_es": CAPITALS_ES.get(raw["cca2"], capitals[0]),
         "region": raw["region"],
         "subregion": raw.get("subregion", ""),
         "lat": float(lat),

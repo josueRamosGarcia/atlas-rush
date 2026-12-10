@@ -108,12 +108,14 @@ pruebas con el broker simulado (`unittest.mock`) y una prueba de extremo a extre
 > un compañero hizo un merge, lo puedes comprobar
 >
 > arregla todo, ademas me habia comentado que El mapa no carga en la página de información de atlas. (+ lista de causas probables que escribió el compañero)
+>
+> lo que pasa ahora es que segun el pais se muestran los nombres en el mapa con el idioma de ese pais, no se puede mostrar todo en español o ingles segun la configuracion, y añadido a eso, en los juegos por ejemplo pais capital sale mexico y la correcta mexico city, porque la capital sale en ingles teniendo la aplicacion configurada en español
 
 **Objetivo:** revisar el PR #10 (mapa con Leaflet) ya fusionado y corregir que el mapa no cargaba.
 
 **Técnicas aplicadas:** revisar el diff y el CI antes de opinar; comparar las causas que propuso el compañero con el código real (hablaba de un iframe que ya no existía); separar el mapa en su propio archivo; avisar a la app de carga/error con un puente JavaScript.
 
-**Resultado:** mapa servido por https con `WebViewAssetLoader`, estados de carga y error con "Reintentar", mosaicos de OpenStreetMap (CARTO ahora pide API key) y archivos personales de `.idea` fuera del repo.
+**Resultado:** mapa servido por https con `WebViewAssetLoader`, estados de carga y error con "Reintentar", mapa vectorial (MapLibre + OpenFreeMap) en el idioma de la app y capitales en español y archivos personales de `.idea` fuera del repo.
 
 ## 4. Iteraciones y correcciones
 | Fase | Problema | Cómo se corrigió |
@@ -141,6 +143,10 @@ pruebas con el broker simulado (`unittest.mock`) y una prueba de extremo a extre
 | Extra | En esta PC no hay emulador ni `adb` | Se compiló y probó en local; la prueba visual del mapa queda para el humano |
 | Extra | Tras el primer arreglo el mapa seguía como un cuadro oscuro | Con la depuración remota del WebView en el celular se vio que el `div` del mapa medía 0 px: `AndroidView` crea el WebView con `WRAP_CONTENT`. Se cambió a `MATCH_PARENT` |
 | Extra | Con el mapa ya visible, los mosaicos de CARTO decían "API key required" (respondían 200, así que el plan B no saltaba) | Se cambió a mosaicos de OpenStreetMap (sin clave); en modo oscuro se invierten con CSS. Probado en el celular por depuración remota: 4 de 4 mosaicos cargados |
+| Extra | Los nombres del mapa salían en el idioma de cada país, y en el juego la capital salía en inglés ("Mexico City") | Mapa vectorial MapLibre + OpenFreeMap con `name:es`/`name:en`; campo `capital_es` (Wikidata) en backend y app |
+| Extra | Se probaron antes Wikimedia (bloquea uso externo, 403) y el fondo gris de Esri (trae nombres en inglés) | Se compararon mosaicos reales antes de decidir; MapLibre 6 viene en módulos separados, así que se usó la 5.24.1 (un solo archivo) |
+| Extra | Subir la versión de Room con migración destructiva habría borrado historial y puntajes pendientes | Migración 2 → 3 con `ALTER TABLE`; probado en el celular: siguió la sesión y los 2 errores guardados |
+| Extra | La semilla de MongoDB solo se cargaba si la colección estaba vacía: `capital_es` nunca llegaría a producción | `sync_seed()` reemplaza solo los países que cambiaron; `mongomock` no soporta `bulk_write`, por eso se usa `replace_one` |
 
 ## 5. Reflexión
 **Lo que hizo bien la IA:** generar la estructura por capas, las pruebas y la documentación,

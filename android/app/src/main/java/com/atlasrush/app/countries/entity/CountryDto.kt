@@ -16,6 +16,8 @@ data class CountryDto(
     val lng: Double,
     val area: Double,
     @SerialName("flag_emoji") val flagEmoji: String,
+    // Con valor por defecto: una API anterior que no lo mande sigue funcionando.
+    @SerialName("capital_es") val capitalEs: String = "",
 ) {
     fun toEntity() = CountryEntity(
         code = code,
@@ -28,5 +30,6 @@ data class CountryDto(
         lng = lng,
         area = area,
         flagEmoji = flagEmoji,
+        capitalEs = capitalEs,
     )
 }

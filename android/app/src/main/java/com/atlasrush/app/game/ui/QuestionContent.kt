@@ -30,6 +30,7 @@ import com.atlasrush.app.core.ui.components.currentLanguage
 import com.atlasrush.app.core.ui.theme.CorrectGreen
 import com.atlasrush.app.core.ui.theme.WrongRed
 import com.atlasrush.app.countries.entity.CountryEntity
+import com.atlasrush.app.countries.entity.displayCapital
 import com.atlasrush.app.countries.entity.displayName
 import com.atlasrush.app.game.entity.AnswerOutcome
 import com.atlasrush.app.game.entity.Question
@@ -99,7 +100,7 @@ fun QuestionContent(
             options.forEach { code ->
                 val country = countries[code]
                 val text = when (question.type) {
-                    QuestionType.COUNTRY_TO_CAPITAL -> country?.capital
+                    QuestionType.COUNTRY_TO_CAPITAL -> country?.displayCapital(language)
                     else -> country?.displayName(language)
                 }.orEmpty()
                 OptionCard(code, outcome, code in removedOptions, onSelect, Modifier.fillMaxWidth()) {

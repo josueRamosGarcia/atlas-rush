@@ -37,6 +37,7 @@ import com.atlasrush.app.core.ui.components.regionLabel
 import com.atlasrush.app.countries.controller.CountryDetailViewModel
 import com.atlasrush.app.countries.controller.WikiState
 import com.atlasrush.app.countries.entity.CountryEntity
+import com.atlasrush.app.countries.entity.displayCapital
 import com.atlasrush.app.countries.entity.displayName
 import java.text.NumberFormat
 import java.util.Locale
@@ -87,7 +88,7 @@ fun CountryDetailScreen(
 @Composable
 private fun Facts(country: CountryEntity, language: String) {
     val area = NumberFormat.getIntegerInstance(Locale.forLanguageTag(language)).format(country.area)
-    Fact(stringResource(R.string.country_capital), country.capital)
+    Fact(stringResource(R.string.country_capital), country.displayCapital(language))
     Fact(stringResource(R.string.country_region), stringResource(regionLabel(country.region)))
     Fact(stringResource(R.string.country_subregion), country.subregion)
     Fact(stringResource(R.string.country_area), stringResource(R.string.country_area_value, area))

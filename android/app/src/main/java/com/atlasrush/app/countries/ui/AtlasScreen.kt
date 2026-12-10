@@ -39,6 +39,7 @@ import com.atlasrush.app.core.ui.components.currentLanguage
 import com.atlasrush.app.core.ui.components.regionLabel
 import com.atlasrush.app.countries.controller.AtlasViewModel
 import com.atlasrush.app.countries.entity.CountryEntity
+import com.atlasrush.app.countries.entity.displayCapital
 import com.atlasrush.app.countries.entity.displayName
 import java.text.Collator
 import java.util.Locale
@@ -120,7 +121,7 @@ private fun CountryRow(country: CountryEntity, language: String, onClick: () -> 
         FlagImage(country.code, contentDescription = null, modifier = Modifier.width(48.dp).height(32.dp))
         Column {
             Text(country.displayName(language), style = MaterialTheme.typography.titleMedium)
-            Text(country.capital, style = MaterialTheme.typography.bodySmall)
+            Text(country.displayCapital(language), style = MaterialTheme.typography.bodySmall)
         }
     }
 }

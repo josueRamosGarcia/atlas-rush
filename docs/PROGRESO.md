@@ -98,9 +98,13 @@ tras el merge, descargar el APK desde Releases. Quedan las Fases 6 (opcional) y 
 - [x] 4. Mosaicos solo de OpenStreetMap: CARTO ahora exige API key (mostraba "apikey required"); modo oscuro con filtro CSS
 - [x] 5. Código del mapa movido a `countries/ui/CountryMap.kt` y HTML a `assets/leaflet/map.html`; prueba de coordenadas
 - [x] 7. El mapa salía como un cuadro oscuro: el WebView medía 0 px de alto por `WRAP_CONTENT`; ahora usa `MATCH_PARENT`
+- [x] 8. Mapa con MapLibre + OpenFreeMap (vectorial, sin API key): los nombres salen en el idioma de la app (`name:es` / `name:en`)
+- [x] 9. Capitales en español: campo `capital_es` en backend (194, de Wikidata + 6 a mano) y en la app (`displayCapital`), migración de Room 2 → 3 sin borrar datos
+- [x] 10. El backend sincroniza la semilla en cada arranque (antes solo si la colección estaba vacía)
 - [x] 6. Se dejan de subir `.idea/deploymentTargetSelector.xml` y `.idea/deviceManager.xml` (configuración personal)
 
-**Verificado en el celular del usuario** (Afganistán: mapa, pin y etiqueta). **Pendiente del usuario:** hacer merge del PR.
+**Verificado en el celular del usuario:** mapa en español (Portugal, México), migración sin perder sesión ni errores guardados.
+**Pendiente del usuario:** hacer merge del PR. Render despliega solo; al arrancar, el backend agrega `capital_es` a MongoDB y la app la descarga en el siguiente inicio con internet.
 
 ## Decisiones tomadas (respetarlas en las fases siguientes)
 - **Combo:** el multiplicador usa los aciertos seguidos *antes* de la pregunta actual:
@@ -157,4 +161,6 @@ tras el merge, descargar el APK desde Releases. Quedan las Fases 6 (opcional) y 
   procesamiento, solo se registra en el log (la partida ya estaba guardada).
 - **Tests:** `conftest.py` fuerza `CLOUDAMQP_URL=""` para que las pruebas nunca usen el broker real.
 - **Historial de puntajes:** `/scores/me` ordena por fecha y desempata por `_id` (dos partidas en el mismo milisegundo).
-- **Mapa:** se sirve desde `https://appassets.androidplatform.net/assets/leaflet/` (nunca `file://`). Mosaicos: OpenStreetMap (CARTO pide API key); modo oscuro invirtiendo colores con CSS.
+- **Mapa:** MapLibre GL 5 + estilos de OpenFreeMap (`positron` / `dark`), servido desde `https://appassets.androidplatform.net/assets/map/` (nunca `file://`). Los textos usan `name:<idioma>` → `name_en` → `name`.
+- **Capitales:** `capital` (inglés) y `capital_es`; la app muestra `displayCapital(idioma)` y si falta la traducción usa la de inglés.
+- **Room:** a partir de la v3, los cambios de tablas llevan `Migration` (la migración destructiva borraría historial y puntajes pendientes).

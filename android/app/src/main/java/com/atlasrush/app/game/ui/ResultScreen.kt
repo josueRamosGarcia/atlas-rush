@@ -46,6 +46,7 @@ import com.atlasrush.app.core.ui.components.currentLanguage
 import com.atlasrush.app.core.ui.theme.Amber
 import com.atlasrush.app.core.ui.theme.WrongRed
 import com.atlasrush.app.countries.entity.CountryEntity
+import com.atlasrush.app.countries.entity.displayCapital
 import com.atlasrush.app.countries.entity.displayName
 import com.atlasrush.app.game.controller.ResultViewModel
 import com.atlasrush.app.game.entity.GameResult
@@ -183,7 +184,7 @@ private fun MissedCountry(country: CountryEntity, language: String, onLearnMore:
                     .padding(horizontal = 12.dp),
             ) {
                 Text(country.displayName(language), style = MaterialTheme.typography.titleMedium)
-                Text(country.capital, style = MaterialTheme.typography.bodySmall)
+                Text(country.displayCapital(language), style = MaterialTheme.typography.bodySmall)
             }
             TextButton(onClick = onLearnMore) { Text(stringResource(R.string.result_learn_more)) }
         }

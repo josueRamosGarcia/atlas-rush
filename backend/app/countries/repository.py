@@ -5,11 +5,16 @@ class CountryRepository:
     def __init__(self, db: Database):
         self.collection = db.countries
 
-    def is_empty(self) -> bool:
-        return self.collection.count_documents({}, limit=1) == 0
-
-    def insert_many(self, countries: list[dict]) -> None:
-        self.collection.insert_many([{"_id": c["code"], **c} for c in countries])
+    def upsert_changed(self, countries: list[dict]) -> int:
+        """Crea o reemplaza solo los países que no coinciden con la base. Devuelve cuántos cambió."""
+        stored = {doc["_id"]: doc for doc in self.collection.find()}
+        changed = 0
+        for country in countries:
+            document = {"_id": country["code"], **country}
+            if stored.get(country["code"]) != document:
+                self.collection.replace_one({"_id": country["code"]}, document, upsert=True)
+                changed += 1
+        return changed
 
     def find_all(self, region: str | None = None) -> list[dict]:
         query = {"region": region} if region else {}
