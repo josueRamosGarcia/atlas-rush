@@ -43,15 +43,24 @@ class RankingViewModel(
     val state = _state.asStateFlow()
 
     private var loadJob: Job? = null
+    private var syncJob: Job? = null
+    private var loadedOnce = false
 
     init {
-        // Al abrir el ranking se envían los puntajes que quedaron pendientes, para que cuenten.
         viewModelScope.launch {
             _state.update { it.copy(username = sessionStore.session.first()?.username.orEmpty()) }
-            gameRepository.syncPending()
-            profileRepository.refresh()
-            load(showSpinner = true)
         }
+    }
+
+    /**
+     * Se llama cada vez que la pantalla de ranking se vuelve visible (por ejemplo, al volver
+     * de una partida). La pestaña inferior guarda este ViewModel, así que `init` no se repite:
+     * por eso la recarga se hace aquí.
+     */
+    fun onScreenVisible() {
+        val firstTime = !loadedOnce
+        loadedOnce = true
+        syncAndLoad(showSpinner = firstTime)
     }
 
     fun selectTab(tab: RankingTab) {
@@ -73,9 +82,16 @@ class RankingViewModel(
     }
 
     /** Pull-to-refresh y botón "Reintentar". */
-    fun refresh() {
-        viewModelScope.launch { gameRepository.syncPending() }
-        load(showSpinner = false)
+    fun refresh() = syncAndLoad(showSpinner = false)
+
+    /** Primero envía los puntajes pendientes (para que cuenten) y luego descarga el ranking. */
+    private fun syncAndLoad(showSpinner: Boolean) {
+        syncJob?.cancel()
+        syncJob = viewModelScope.launch {
+            gameRepository.syncPending()
+            profileRepository.refresh()
+            load(showSpinner)
+        }
     }
 
     private fun load(showSpinner: Boolean) {
