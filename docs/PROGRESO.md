@@ -95,12 +95,12 @@ tras el merge, descargar el APK desde Releases. Quedan las Fases 6 (opcional) y 
 - [x] 2. Arreglo "el mapa no carga": la página ya no se abre desde `file://`, sino por https con
       `WebViewAssetLoader` (los servidores de mapas reciben origen y Referer válidos); sin contenido mixto ni acceso a archivos
 - [x] 3. Indicador de carga y mensaje de error con "Reintentar" (usa `country_map_error`); espera máxima 15 s
-- [x] 4. El plan B de mosaicos cambia una sola vez de CARTO a OpenStreetMap (antes agregaba una capa por cada error)
+- [x] 4. Mosaicos solo de OpenStreetMap: CARTO ahora exige API key (mostraba "apikey required"); modo oscuro con filtro CSS
 - [x] 5. Código del mapa movido a `countries/ui/CountryMap.kt` y HTML a `assets/leaflet/map.html`; prueba de coordenadas
 - [x] 7. El mapa salía como un cuadro oscuro: el WebView medía 0 px de alto por `WRAP_CONTENT`; ahora usa `MATCH_PARENT`
 - [x] 6. Se dejan de subir `.idea/deploymentTargetSelector.xml` y `.idea/deviceManager.xml` (configuración personal)
 
-**Pendiente del usuario:** probar el mapa en un celular o emulador (en esta PC no hay emulador) y hacer merge del PR.
+**Verificado en el celular del usuario** (Afganistán: mapa, pin y etiqueta). **Pendiente del usuario:** hacer merge del PR.
 
 ## Decisiones tomadas (respetarlas en las fases siguientes)
 - **Combo:** el multiplicador usa los aciertos seguidos *antes* de la pregunta actual:
@@ -157,4 +157,4 @@ tras el merge, descargar el APK desde Releases. Quedan las Fases 6 (opcional) y 
   procesamiento, solo se registra en el log (la partida ya estaba guardada).
 - **Tests:** `conftest.py` fuerza `CLOUDAMQP_URL=""` para que las pruebas nunca usen el broker real.
 - **Historial de puntajes:** `/scores/me` ordena por fecha y desempata por `_id` (dos partidas en el mismo milisegundo).
-- **Mapa:** se sirve desde `https://appassets.androidplatform.net/assets/leaflet/` (nunca `file://`). Mosaicos: CARTO y, si fallan, OpenStreetMap.
+- **Mapa:** se sirve desde `https://appassets.androidplatform.net/assets/leaflet/` (nunca `file://`). Mosaicos: OpenStreetMap (CARTO pide API key); modo oscuro invirtiendo colores con CSS.

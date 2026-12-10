@@ -113,7 +113,7 @@ pruebas con el broker simulado (`unittest.mock`) y una prueba de extremo a extre
 
 **Técnicas aplicadas:** revisar el diff y el CI antes de opinar; comparar las causas que propuso el compañero con el código real (hablaba de un iframe que ya no existía); separar el mapa en su propio archivo; avisar a la app de carga/error con un puente JavaScript.
 
-**Resultado:** mapa servido por https con `WebViewAssetLoader`, estados de carga y error con "Reintentar", plan B de mosaicos corregido y archivos personales de `.idea` fuera del repo.
+**Resultado:** mapa servido por https con `WebViewAssetLoader`, estados de carga y error con "Reintentar", mosaicos de OpenStreetMap (CARTO ahora pide API key) y archivos personales de `.idea` fuera del repo.
 
 ## 4. Iteraciones y correcciones
 | Fase | Problema | Cómo se corrigió |
@@ -140,6 +140,7 @@ pruebas con el broker simulado (`unittest.mock`) y una prueba de extremo a extre
 | Extra | Las causas que anotó el compañero hablaban de un iframe, pero el código fusionado ya usaba Leaflet | Se revisaron sobre el código real: aplicaban el origen `file://` (sin Referer), la falta de manejo de errores y el plan B que apilaba capas |
 | Extra | En esta PC no hay emulador ni `adb` | Se compiló y probó en local; la prueba visual del mapa queda para el humano |
 | Extra | Tras el primer arreglo el mapa seguía como un cuadro oscuro | Con la depuración remota del WebView en el celular se vio que el `div` del mapa medía 0 px: `AndroidView` crea el WebView con `WRAP_CONTENT`. Se cambió a `MATCH_PARENT` |
+| Extra | Con el mapa ya visible, los mosaicos de CARTO decían "API key required" (respondían 200, así que el plan B no saltaba) | Se cambió a mosaicos de OpenStreetMap (sin clave); en modo oscuro se invierten con CSS. Probado en el celular por depuración remota: 4 de 4 mosaicos cargados |
 
 ## 5. Reflexión
 **Lo que hizo bien la IA:** generar la estructura por capas, las pruebas y la documentación,

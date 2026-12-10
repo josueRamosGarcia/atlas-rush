@@ -14,6 +14,8 @@
         body.light, body.light .leaflet-container { background: #f2f4f8; }
         body.dark, body.dark .leaflet-container { background: #1c1c1e; }
         .leaflet-container { font-family: sans-serif; }
+        /* OpenStreetMap no tiene versión oscura: en modo oscuro se invierten los colores del mapa. */
+        body.dark .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) brightness(0.9) contrast(0.9); }
         body.dark .leaflet-popup-content-wrapper, body.dark .leaflet-popup-tip { background: #2c2c2e; color: #ffffff; }
         .custom-pin {
             width: 14px; height: 14px;
@@ -61,39 +63,19 @@
         var map = L.map('map', { zoomControl: true, attributionControl: true }).setView([lat, lng], 4);
         map.attributionControl.setPrefix(false);
 
-        // Primero CARTO; si sus mosaicos fallan, se cambia UNA sola vez a OpenStreetMap.
-        var sources = [
-            {
-                url: dark
-                    ? 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png'
-                    : 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',
-                options: { maxZoom: 18, subdomains: 'abcd', attribution: '© OpenStreetMap © CARTO' }
-            },
-            {
-                url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-                options: { maxZoom: 18, attribution: '© OpenStreetMap' }
-            }
-        ];
-        var current = -1;
-        var layer = null;
-
-        function useSource(index) {
-            if (layer) map.removeLayer(layer);
-            current = index;
-            var errors = 0;
-            layer = L.tileLayer(sources[index].url, sources[index].options);
-            layer.on('tileload', loaded);
-            layer.on('tileerror', function () {
-                errors++;
-                // Varios mosaicos fallidos seguidos sin ninguno cargado: probar la siguiente fuente.
-                if (!finished && errors >= 3) {
-                    if (current + 1 < sources.length) useSource(current + 1);
-                    else failed('tiles');
-                }
-            });
-            layer.addTo(map);
-        }
-        useSource(0);
+        // Mosaicos de OpenStreetMap (no piden API key; CARTO ahora sí la exige).
+        var errors = 0;
+        var layer = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 18,
+            attribution: '© OpenStreetMap'
+        });
+        layer.on('tileload', loaded);
+        layer.on('tileerror', function () {
+            errors++;
+            // Varios mosaicos fallidos sin ninguno cargado: no hay conexión o el servidor no responde.
+            if (errors >= 3) failed('tiles');
+        });
+        layer.addTo(map);
 
         // Si en 15 s no se ve ningún mosaico, se considera que no hay conexión.
         setTimeout(function () { failed('timeout'); }, 15000);
