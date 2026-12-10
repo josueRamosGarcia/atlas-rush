@@ -29,6 +29,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.atlasrush.app.R
@@ -54,6 +55,12 @@ fun RankingScreen(
     viewModel: RankingViewModel = viewModel(factory = RankingViewModel.Factory),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+
+    // Recarga cada vez que la pantalla vuelve a verse, así el ranking se actualiza tras una partida.
+    LifecycleResumeEffect(Unit) {
+        viewModel.onScreenVisible()
+        onPauseOrDispose { }
+    }
 
     Column(modifier = modifier.fillMaxSize()) {
         TabRow(selectedTabIndex = state.tab.ordinal) {

@@ -150,6 +150,7 @@ pruebas con el broker simulado (`unittest.mock`) y una prueba de extremo a extre
 | Extra | Subir la versión de Room con migración destructiva habría borrado historial y puntajes pendientes | Migración 2 → 3 con `ALTER TABLE`; probado en el celular: siguió la sesión y los 2 errores guardados |
 | Extra | La semilla de MongoDB solo se cargaba si la colección estaba vacía: `capital_es` nunca llegaría a producción | `sync_seed()` reemplaza solo los países que cambiaron; `mongomock` no soporta `bulk_write`, por eso se usa `replace_one` |
 | Extra | La subregión también salía en inglés ("North America") | Son 24 valores fijos: se tradujeron con recursos es/en, igual que las regiones, y una prueba revisa que las 24 tengan texto |
+| Extra | El ranking no mostraba la partida recién jugada hasta deslizar para recargar | La pestaña guarda su ViewModel (`saveState`/`restoreState`) y la carga estaba solo en `init`. Ahora recarga al volver a la pantalla, y envía los pendientes antes de descargar (antes iban en paralelo) |
 
 ## 5. Reflexión
 **Lo que hizo bien la IA:** generar la estructura por capas, las pruebas y la documentación,

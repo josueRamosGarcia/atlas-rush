@@ -166,3 +166,4 @@ tras el merge, descargar el APK desde Releases. Quedan las Fases 6 (opcional) y 
 - **Capitales:** `capital` (inglés) y `capital_es`; la app muestra `displayCapital(idioma)` y si falta la traducción usa la de inglés.
 - **Subregiones:** el backend las manda en inglés y la app las traduce con `subregionLabel()`; si llega una desconocida, se muestra tal cual.
 - **Room:** a partir de la v3, los cambios de tablas llevan `Migration` (la migración destructiva borraría historial y puntajes pendientes).
+- **Ranking:** se recarga cada vez que la pantalla vuelve a verse (`LifecycleResumeEffect`), porque la pestaña inferior guarda su ViewModel y `init` no se repite. Antes de descargar, envía los puntajes pendientes.
