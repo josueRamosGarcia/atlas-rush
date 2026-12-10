@@ -101,6 +101,7 @@ tras el merge, descargar el APK desde Releases. Quedan las Fases 6 (opcional) y 
 - [x] 8. Mapa con MapLibre + OpenFreeMap (vectorial, sin API key): los nombres salen en el idioma de la app (`name:es` / `name:en`)
 - [x] 9. Capitales en español: campo `capital_es` en backend (194, de Wikidata + 6 a mano) y en la app (`displayCapital`), migración de Room 2 → 3 sin borrar datos
 - [x] 10. El backend sincroniza la semilla en cada arranque (antes solo si la colección estaba vacía)
+- [x] 11. Subregiones traducidas en la app (24, con `subregionLabel` y recursos es/en; no cambia el backend)
 - [x] 6. Se dejan de subir `.idea/deploymentTargetSelector.xml` y `.idea/deviceManager.xml` (configuración personal)
 
 **Verificado en el celular del usuario:** mapa en español (Portugal, México), migración sin perder sesión ni errores guardados.
@@ -163,4 +164,5 @@ tras el merge, descargar el APK desde Releases. Quedan las Fases 6 (opcional) y 
 - **Historial de puntajes:** `/scores/me` ordena por fecha y desempata por `_id` (dos partidas en el mismo milisegundo).
 - **Mapa:** MapLibre GL 5 + estilos de OpenFreeMap (`positron` / `dark`), servido desde `https://appassets.androidplatform.net/assets/map/` (nunca `file://`). Los textos usan `name:<idioma>` → `name_en` → `name`.
 - **Capitales:** `capital` (inglés) y `capital_es`; la app muestra `displayCapital(idioma)` y si falta la traducción usa la de inglés.
+- **Subregiones:** el backend las manda en inglés y la app las traduce con `subregionLabel()`; si llega una desconocida, se muestra tal cual.
 - **Room:** a partir de la v3, los cambios de tablas llevan `Migration` (la migración destructiva borraría historial y puntajes pendientes).

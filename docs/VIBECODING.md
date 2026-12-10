@@ -110,6 +110,8 @@ pruebas con el broker simulado (`unittest.mock`) y una prueba de extremo a extre
 > arregla todo, ademas me habia comentado que El mapa no carga en la página de información de atlas. (+ lista de causas probables que escribió el compañero)
 >
 > lo que pasa ahora es que segun el pais se muestran los nombres en el mapa con el idioma de ese pais, no se puede mostrar todo en español o ingles segun la configuracion, y añadido a eso, en los juegos por ejemplo pais capital sale mexico y la correcta mexico city, porque la capital sale en ingles teniendo la aplicacion configurada en español
+>
+> si tambien corrige la subregion
 
 **Objetivo:** revisar el PR #10 (mapa con Leaflet) ya fusionado y corregir que el mapa no cargaba.
 
@@ -147,6 +149,7 @@ pruebas con el broker simulado (`unittest.mock`) y una prueba de extremo a extre
 | Extra | Se probaron antes Wikimedia (bloquea uso externo, 403) y el fondo gris de Esri (trae nombres en inglés) | Se compararon mosaicos reales antes de decidir; MapLibre 6 viene en módulos separados, así que se usó la 5.24.1 (un solo archivo) |
 | Extra | Subir la versión de Room con migración destructiva habría borrado historial y puntajes pendientes | Migración 2 → 3 con `ALTER TABLE`; probado en el celular: siguió la sesión y los 2 errores guardados |
 | Extra | La semilla de MongoDB solo se cargaba si la colección estaba vacía: `capital_es` nunca llegaría a producción | `sync_seed()` reemplaza solo los países que cambiaron; `mongomock` no soporta `bulk_write`, por eso se usa `replace_one` |
+| Extra | La subregión también salía en inglés ("North America") | Son 24 valores fijos: se tradujeron con recursos es/en, igual que las regiones, y una prueba revisa que las 24 tengan texto |
 
 ## 5. Reflexión
 **Lo que hizo bien la IA:** generar la estructura por capas, las pruebas y la documentación,
