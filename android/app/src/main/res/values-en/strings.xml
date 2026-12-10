@@ -95,6 +95,10 @@
     <string name="country_area">Area</string>
     <string name="country_area_value">%1$s km²</string>
     <string name="country_flag_description">Flag of %1$s</string>
+    <string name="country_map_title">Geographic location</string>
+    <string name="country_map_error">Could not load the map. Check your connection.</string>
+    <string name="country_coordinates">Coordinates: %1$s</string>
+    <string name="country_open_in_maps">Open in maps</string>
     <string name="country_wikipedia_title">About this country</string>
     <string name="country_wikipedia_source">Source: Wikipedia</string>
     <string name="country_wikipedia_image">Wikipedia image about %1$s</string>
