@@ -46,6 +46,7 @@ import androidx.compose.ui.viewinterop.AndroidView
 import androidx.webkit.WebViewAssetLoader
 import com.atlasrush.app.R
 import com.atlasrush.app.countries.entity.CountryEntity
+import com.atlasrush.app.countries.entity.displayCapital
 import com.atlasrush.app.countries.entity.displayName
 import java.util.Locale
 import kotlin.math.abs
@@ -71,7 +72,8 @@ fun CountryMapSection(country: CountryEntity, language: String) {
             lat = country.lat,
             lng = country.lng,
             title = countryName,
-            subtitle = country.capital,
+            subtitle = country.displayCapital(language),
+            language = language,
             modifier = Modifier
                 .fillMaxWidth()
                 .height(240.dp)
@@ -87,19 +89,20 @@ fun CountryMapSection(country: CountryEntity, language: String) {
     }
 }
 
-/** Mapa de Leaflet en un WebView, con indicador de carga y mensaje de error con "Reintentar". */
+/** Mapa de MapLibre (OpenFreeMap) en un WebView, con indicador de carga y mensaje de error con "Reintentar". */
 @Composable
 private fun CountryMap(
     lat: Double,
     lng: Double,
     title: String,
     subtitle: String,
+    language: String,
     modifier: Modifier = Modifier,
 ) {
     val dark = isSystemInDarkTheme()
     var status by remember { mutableStateOf(MapStatus.Loading) }
     var attempt by remember { mutableIntStateOf(0) }
-    val url = remember(lat, lng, title, subtitle, dark) { buildMapUrl(lat, lng, title, subtitle, dark) }
+    val url = remember(lat, lng, title, subtitle, dark, language) { buildMapUrl(lat, lng, title, subtitle, dark, language) }
 
     Box(modifier = modifier.background(MaterialTheme.colorScheme.surfaceVariant)) {
         AndroidView(
@@ -136,7 +139,7 @@ private fun CountryMap(
 
 /**
  * Crea el WebView del mapa.
- * - Sirve `assets/leaflet/` por https con [WebViewAssetLoader] (sin `file://`), así los servidores
+ * - Sirve `assets/map/` por https con [WebViewAssetLoader] (sin `file://`), así los servidores
  *   de mapas reciben un origen y un Referer válidos y no se necesita contenido mixto.
  * - El puente `AtlasMap` avisa a Compose cuando el mapa cargó o falló.
  */
@@ -200,14 +203,15 @@ private fun createMapWebView(context: android.content.Context, onStatus: (MapSta
     }
 }
 
-private fun buildMapUrl(lat: Double, lng: Double, title: String, subtitle: String, dark: Boolean): String =
+private fun buildMapUrl(lat: Double, lng: Double, title: String, subtitle: String, dark: Boolean, language: String): String =
     Uri.Builder()
         .scheme("https")
         .authority(ASSETS_HOST)
-        .path("/assets/leaflet/map.html")
+        .path("/assets/map/map.html")
         .appendQueryParameter("lat", lat.toString())
         .appendQueryParameter("lng", lng.toString())
         .appendQueryParameter("dark", if (dark) "1" else "0")
+        .appendQueryParameter("lang", language)
         .appendQueryParameter("title", title)
         .appendQueryParameter("subtitle", subtitle)
         .build()
